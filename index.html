@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elarinata Home · Table linen, embroidered to order</title>
+    <meta name="description" content="Linen napkins, placemats and table runners, embroidered with your monogram or one of our designs. Design yours and request a quote." />
+    <meta name="theme-color" content="#f1ece2" />
+    <link rel="alternate" hreflang="en" href="/" vite-ignore />
+    <link rel="alternate" hreflang="pl" href="/pl/" vite-ignore />
+    <link rel="alternate" hreflang="uk" href="/uk/" vite-ignore />
+    <link rel="alternate" hreflang="x-default" href="/" vite-ignore />
+    <script>
+      document.documentElement.classList.add('js');
+      // First visit with a Polish or Ukrainian browser goes to that page. A language picked by hand is remembered and wins.
+      try {
+        var code = localStorage.getItem('lang') || (navigator.language || '').slice(0, 2).toLowerCase();
+        if ((code === 'pl' || code === 'uk') && location.pathname === '/' && !/[?&]lang=/.test(location.search)) {
+          location.replace('/' + code + '/' + location.hash);
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#monogram" data-i18n="skip">Skip to the monogram designer</a>
+
+    <div id="linen-holder" aria-hidden="true"><canvas id="linen"></canvas></div>
+
+    <header class="site">
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#designs" data-i18n="navDesigns">Designs</a>
+        <a href="#monogram" data-i18n="navMonogram">Monogram</a>
+        <a href="#reviews" data-i18n="navReviews">Reviews</a>
+        <a data-etsy="shop" target="_blank" rel="noopener">Etsy <span aria-hidden="true">↗</span></a>
+      </nav>
+      <a class="wordmark" href="#top" aria-label="Home"><span data-shop="first">Elarinata</span><small data-shop="second">Home</small></a>
+      <div class="site-right">
+        <div class="langs" role="group" aria-label="Language">
+          <a href="/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
+          <a href="/pl/" hreflang="pl" lang="pl" aria-label="Polski">PL</a>
+          <a href="/uk/" hreflang="uk" lang="uk" aria-label="Українська">UA</a>
+        </div>
+        <a class="link-cta" href="#monogram" data-i18n="cta">Design your monogram</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="journey" id="top">
+        <div class="stage">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="heroEyebrow">Embroidered table linen</p>
+            <h1>
+              <span class="line"><em data-i18n="heroA">Table linen,</em></span>
+              <span class="line"><span class="caps" data-i18n="heroB">embroidered</span></span>
+              <span class="line"><em data-i18n="heroC">to order.</em></span>
+            </h1>
+            <p class="lede" data-i18n="lede">Linen napkins, placemats and runners, with your monogram or one of our designs.</p>
+            <div class="hero-actions">
+              <a class="button" href="#monogram" data-i18n="cta">Design your monogram</a>
+              <a class="text-link" href="#designs" data-i18n="ctaDesigns">See the designs</a>
+            </div>
+          </div>
+
+          <ol class="captions">
+            <li data-step="1">
+              <span class="numeral">I</span>
+              <h2><em data-i18n="cap1A">It starts as</em> <span class="caps" data-i18n="cap1B">plain linen</span></h2>
+              <p data-i18n="cap1Text">Cut, hemmed and pressed for your table before a single letter goes on.</p>
+            </li>
+            <li data-step="2">
+              <span class="numeral">II</span>
+              <h2><em data-i18n="cap2A">Then you choose</em> <span class="caps" data-i18n="cap2B">the letters</span></h2>
+              <p data-i18n="cap2Text">One initial, a pair, or the three of a family monogram, in the thread you like.</p>
+            </li>
+            <li data-step="3">
+              <span class="numeral">III</span>
+              <h2><em data-i18n="cap3A">And we stitch them,</em> <span class="caps" data-i18n="cap3B">thread by thread</span></h2>
+              <p data-i18n="cap3Text">Laid side by side over padding, until the letters stand up from the cloth.</p>
+            </li>
+          </ol>
+
+          <p class="scroll-hint"><span data-i18n="scrollHint">Scroll to unfold</span></p>
+        </div>
+      </section>
+
+      <section class="designs sheet" id="designs">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="dsEyebrow">The designs</p>
+          <h2><em data-i18n="dsA">A design for</em> <span class="caps" data-i18n="dsB">every table</span></h2>
+          <p class="section-lede"><span data-i18n="dsLede">A few pieces from each collection. The rest, more than</span> <span data-etsy-text="designs">250</span> <span data-i18n="dsLede2">designs, are in our</span> <a class="text-link" data-etsy="shop" target="_blank" rel="noopener"><span data-i18n="dsShop">Etsy shop</span> <span aria-hidden="true">↗</span></a></p>
+        </header>
+        <div class="tabs" role="tablist" aria-label="Collections" id="design-tabs"></div>
+        <div class="tab-panel" id="design-panel" role="tabpanel" tabindex="0">
+          <div class="panel-head">
+            <p id="design-intro"></p>
+            <a class="text-link" id="design-all" target="_blank" rel="noopener"></a>
+          </div>
+          <ul class="design-grid-photos" id="design-grid"></ul>
+        </div>
+      </section>
+
+      <section class="gallery sheet" id="gallery" aria-labelledby="gallery-title">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="gEyebrow">Gallery</p>
+          <h2 id="gallery-title"><em data-i18n="gA">On the</em> <span class="caps" data-i18n="gB">table</span></h2>
+        </header>
+        <div class="drift" id="drift"></div>
+      </section>
+
+      <section class="design sheet" id="monogram">
+        <div class="divider" aria-hidden="true"></div>
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="desEyebrow">Your monogram</p>
+          <h2><em data-i18n="desA">Now make it</em> <span class="caps" data-i18n="desB">yours</span></h2>
+        </header>
+        <div class="design-grid">
+          <div class="preview">
+            <div class="mat preview-mat">
+              <div id="preview-frame" class="preview-frame"></div>
+            </div>
+            <div class="views" role="group" aria-label="View" data-i18n-aria="viewLabel">
+              <button type="button" data-view="folded" aria-pressed="true" data-i18n="viewFolded">Folded</button>
+              <button type="button" data-view="open" aria-pressed="false" data-i18n="viewOpen">Open</button>
+              <button type="button" data-view="close" aria-pressed="false" data-i18n="viewClose">Close-up</button>
+            </div>
+          </div>
+
+          <form class="controls" id="designer" novalidate>
+            <div class="field">
+              <label for="letters" data-i18n="fLetters">Your letters</label>
+              <input id="letters" name="letters" type="text" maxlength="3" autocomplete="off" spellcheck="false" value="EH" />
+              <p class="hint" data-i18n="fLettersHint">Up to three. With three, the middle one is set larger, as tradition has it.</p>
+            </div>
+
+            <fieldset class="field">
+              <legend data-i18n="fStyle">Lettering</legend>
+              <div class="options styles">
+                <label><input type="radio" name="style" value="script" checked /><span class="sample sample-script">Eh</span><span data-i18n="styleScript">Script</span></label>
+                <label><input type="radio" name="style" value="italic" /><span class="sample sample-italic">EH</span><span data-i18n="styleItalic">Italic</span></label>
+                <label><input type="radio" name="style" value="roman" /><span class="sample sample-roman">EH</span><span data-i18n="styleRoman">Roman</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend data-i18n="fFrame">Frame</legend>
+              <div class="options chips">
+                <label><input type="radio" name="frame" value="none" checked /><span data-i18n="frameNone">None</span></label>
+                <label><input type="radio" name="frame" value="laurel" /><span data-i18n="frameLaurel">Laurel</span></label>
+                <label><input type="radio" name="frame" value="ring" /><span data-i18n="frameRing">Ring</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend><span data-i18n="fThread">Thread</span> <output id="thread-name"></output></legend>
+              <div class="options dots" id="threads"></div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend><span data-i18n="fLinen">Linen</span> <output id="linen-name"></output></legend>
+              <div class="options dots" id="linens"></div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend data-i18n="fEdge">Edge</legend>
+              <div class="options chips">
+                <label><input type="radio" name="edge" value="0" checked /><span data-i18n="edgeHemstitch">Hemstitch</span></label>
+                <label><input type="radio" name="edge" value="1" /><span data-i18n="edgePlain">Plain hem</span></label>
+                <label><input type="radio" name="edge" value="2" /><span data-i18n="edgeBorder">Satin border</span></label>
+              </div>
+            </fieldset>
+
+            <a class="button" href="#order" id="to-order" data-i18n="toOrder">Request this design</a>
+          </form>
+        </div>
+      </section>
+
+      <section class="reviews sheet" id="reviews">
+        <div class="divider" aria-hidden="true"></div>
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="rEyebrow">Kind words</p>
+          <h2><em data-i18n="rA">From tables</em> <span class="caps" data-i18n="rB">already set</span></h2>
+        </header>
+        <div class="proof reveal">
+          <p class="score"><span class="score-number" data-etsy-text="rating">5.0</span><span class="stars" aria-hidden="true">★★★★★</span></p>
+          <dl>
+            <div><dt data-i18n="rReviews">Reviews on Etsy</dt><dd data-etsy-text="reviews">721</dd></div>
+            <div><dt data-i18n="rSales">Orders sent</dt><dd data-etsy-text="sales">2,851</dd></div>
+            <div><dt data-i18n="rSince">On Etsy since</dt><dd data-etsy-text="since">2019</dd></div>
+          </dl>
+        </div>
+        <ul class="quotes" id="quotes"></ul>
+        <p class="reviews-more"><a class="text-link" data-etsy="reviewsUrl" target="_blank" rel="noopener"><span data-i18n="rAll">Read every review on Etsy</span> <span aria-hidden="true">↗</span></a></p>
+      </section>
+
+      <section class="process sheet" id="process">
+        <div class="divider" aria-hidden="true"></div>
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="proEyebrow">How it works</p>
+          <h2><em data-i18n="proA">From your letters</em> <span class="caps" data-i18n="proB">to your table</span></h2>
+        </header>
+        <ol class="steps">
+          <li class="reveal">
+            <span class="numeral">I</span>
+            <h3 data-i18n="s1Title">Choose your design</h3>
+            <p data-i18n="s1Text">Make your monogram here or pick a design from the collection, and tell us how many pieces you need.</p>
+          </li>
+          <li class="reveal">
+            <span class="numeral">II</span>
+            <h3 data-i18n="s2Title">We reply with a quote</h3>
+            <p data-i18n="s2Text">You get a preview of your design, the price, and when it will be ready.</p>
+          </li>
+          <li class="reveal">
+            <span class="numeral">III</span>
+            <h3 data-i18n="s3Title">We stitch your order</h3>
+            <p data-i18n="s3Text">Each piece is embroidered, washed and pressed in our workshop.</p>
+          </li>
+          <li class="reveal">
+            <span class="numeral">IV</span>
+            <h3 data-i18n="s4Title">It arrives, ready to set</h3>
+            <p data-i18n="s4Text">Folded, wrapped and sent to your door, or to the person you are giving it to.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="note sheet">
+        <div class="divider" aria-hidden="true"></div>
+        <blockquote class="reveal">
+          <p data-i18n="noteText">The name Elarinata is formed from three names — Elizaveta, Arina, and Nataliia — my daughters and my constant source of inspiration. What I create is closely connected to family, memory, and the quiet beauty of objects we live with every day.</p>
+          <footer>
+            <span class="signature" data-i18n="noteSign">Lena</span>
+            <span class="eyebrow" data-i18n="noteBy">Elena Kuleshova, founder · A Ukrainian studio, now working from Poland</span>
+          </footer>
+        </blockquote>
+      </section>
+
+      <section class="enquire sheet" id="order">
+        <div class="divider" aria-hidden="true"></div>
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="ordEyebrow">Request a quote</p>
+          <h2><em data-i18n="ordA">Tell us about</em> <span class="caps" data-i18n="ordB">your order</span></h2>
+        </header>
+        <form class="order-form" id="order-form" novalidate>
+          <aside class="summary" aria-live="polite">
+            <p class="eyebrow" data-i18n="sumTitle">Your design</p>
+            <dl id="summary"></dl>
+            <a href="#monogram" class="text-link" data-i18n="sumChange">Change the design</a>
+          </aside>
+          <div class="order-fields">
+            <fieldset class="field">
+              <legend data-i18n="oPiece">What would you like?</legend>
+              <div class="options chips">
+                <label><input type="radio" name="piece" value="Napkins" checked /><span data-i18n="pieceNapkins">Napkins</span></label>
+                <label><input type="radio" name="piece" value="Placemats" /><span data-i18n="piecePlacemats">Placemats</span></label>
+                <label><input type="radio" name="piece" value="A table runner" /><span data-i18n="pieceRunner">A table runner</span></label>
+                <label><input type="radio" name="piece" value="Tea towels" /><span data-i18n="pieceTowels">Tea towels</span></label>
+                <label><input type="radio" name="piece" value="Something else" /><span data-i18n="pieceOther">Something else</span></label>
+              </div>
+            </fieldset>
+            <div class="row">
+              <div class="field">
+                <label for="o-name" data-i18n="oName">Your name</label>
+                <input id="o-name" name="name" type="text" autocomplete="name" required aria-describedby="o-name-error" />
+                <p class="error" id="o-name-error"></p>
+              </div>
+              <div class="field">
+                <label for="o-email" data-i18n="oEmail">Email</label>
+                <input id="o-email" name="email" type="email" autocomplete="email" required aria-describedby="o-email-error" />
+                <p class="error" id="o-email-error"></p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="o-count" data-i18n="oCount">How many pieces</label>
+                <input id="o-count" name="count" type="text" inputmode="numeric" placeholder="12" />
+              </div>
+              <div class="field">
+                <label for="o-date"><span data-i18n="oDate">Needed by</span> <span class="optional" data-i18n="optional">(optional)</span></label>
+                <input id="o-date" name="date" type="text" autocomplete="off" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="o-notes"><span data-i18n="oNotes">Anything else</span> <span class="optional" data-i18n="optional">(optional)</span></label>
+              <textarea id="o-notes" name="notes" rows="3"></textarea>
+            </div>
+            <div class="send">
+              <button class="button" type="submit" data-i18n="oSend">Send my request</button>
+              <p class="status" id="order-status" role="status"></p>
+            </div>
+            <p class="hint"><span data-i18n="oEtsy">Prefer to order through Etsy?</span> <a class="text-link" data-etsy="shop" target="_blank" rel="noopener"><span data-i18n="oEtsyLink">Request a custom order there</span> <span aria-hidden="true">↗</span></a></p>
+          </div>
+          <div class="sent" id="order-sent" hidden tabindex="-1">
+            <h3></h3>
+            <p></p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-foot sheet">
+      <a class="wordmark big" href="#top"><span data-shop="first">Elarinata</span><small data-shop="second">Home</small></a>
+      <ul id="foot-contact"></ul>
+      <p class="fine">© <span id="year">2026</span> <span data-shop="name">Elarinata Home</span></p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

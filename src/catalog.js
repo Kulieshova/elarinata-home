@@ -1,0 +1,172 @@
+// What the shop shows from Etsy: a few pieces from each collection, the gallery photos and reviews.
+// To add a piece: put its photo in public/photos/<listing id>.webp and add a line here.
+
+/** The Etsy shop and its numbers (as shown on Etsy in December 2026; update them now and then). */
+export const ETSY = {
+  shop: 'https://www.etsy.com/shop/ElarinataHome',
+  listing: (id) => `https://www.etsy.com/listing/${id}`,
+  section: (id) => `https://www.etsy.com/shop/ElarinataHome?section_id=${id}`,
+  reviewsUrl: 'https://www.etsy.com/shop/ElarinataHome#reviews',
+  rating: '5.0',
+  reviews: '721',
+  sales: '2,851',
+  since: '2019',
+  designs: '250',
+};
+
+export const COLLECTIONS = [
+  {
+    key: 'monograms',
+    label: "Monograms",
+    intro: "One letter, two, or a full family monogram, in the frame and thread you choose.",
+    section: "33278390",
+    items: [
+      ["4532065250", "Initial in a scalloped frame"],
+      ["4539805048", "Initial in a leafy hexagon"],
+      ["4536551571", "Vintage frame with roses"],
+      ["4544984593", "Letters among branches"],
+      ["899288030", "Interlaced monogram"],
+      ["1424251502", "Two-letter monogram"],
+      ["4536520309", "Initial under a blue bow"],
+      ["1061854119", "Diamond monogram"],
+    ],
+  },
+  {
+    key: 'weddings',
+    label: "Weddings",
+    intro: "Initials, names and dates for the table, the couple and the guests who keep them.",
+    section: "34877854",
+    items: [
+      ["4540318726", "Tone-on-tone initials"],
+      ["4536550089", "Rose frame, ivory on ivory"],
+      ["4577295896", "A name at every place"],
+      ["4540307650", "Botanical monogram"],
+      ["4539816992", "Lace corner"],
+      ["1081549542", "Anniversary monogram"],
+      ["1726959744", "Name in wildflowers"],
+      ["4540120033", "White on blue"],
+    ],
+  },
+  {
+    key: 'florals',
+    label: "Florals",
+    intro: "Wildflowers, iris, lavender and roses, stitched in many colours of thread.",
+    section: "57887718",
+    items: [
+      ["4311506225", "Wildflower meadow"],
+      ["4536410712", "Blue iris"],
+      ["1741165859", "Daisy bouquet"],
+      ["1028999154", "Lavender basket"],
+      ["1023785868", "Cornflower"],
+      ["1055453969", "Heirloom rose corner"],
+      ["4524598134", "Forget-me-not posy"],
+      ["1416617363", "Garden roses"],
+    ],
+  },
+  {
+    key: 'classics',
+    label: "Classics",
+    intro: "Thistle, bee, oak leaf, seashell: motifs that sit quietly on a set table.",
+    section: "45841027",
+    items: [
+      ["4531593018", "Scottish thistle"],
+      ["1424303516", "Queen bee"],
+      ["4530527442", "Artichoke"],
+      ["4412107258", "Oak leaf and acorn"],
+      ["4507674333", "Mediterranean kitchen"],
+      ["1886548491", "Seashell lace"],
+      ["4540345774", "White on white"],
+      ["4524158980", "Ivory corner scroll"],
+    ],
+  },
+  {
+    key: 'china',
+    label: "To match your china",
+    intro: "Embroidery drawn to sit beside well-loved tableware patterns.",
+    section: "57886942",
+    items: [
+      ["4544976604", "Moonlight roses placemat"],
+      ["4474737524", "Country roses"],
+      ["4588826596", "Blue and gold"],
+      ["1029936398", "Czech geese"],
+      ["4363082664", "Coral"],
+      ["4484730032", "Chrysanthemum"],
+      ["1834683886", "White-on-white bouquet"],
+      ["4381643748", "Black floral"],
+    ],
+  },
+  {
+    key: 'christmas',
+    label: "Christmas",
+    intro: "Wreaths, nutcrackers and small animals in scarves, with or without your initial.",
+    section: "33975147",
+    items: [
+      ["4381618767", "Wreath monogram"],
+      ["4593387582", "Christmas mouse"],
+      ["1727066489", "Nutcracker"],
+      ["4593361557", "Winter animals, set of six"],
+      ["4593368495", "Christmas rabbit"],
+      ["906858897", "Poinsettia wreath"],
+      ["4392121083", "Green wreath initial"],
+      ["1591689066", "Pinecone monogram"],
+    ],
+  },
+  {
+    key: 'easter',
+    label: "Easter",
+    intro: "Bunnies, nests and spring flowers for the Easter table.",
+    section: "33960036",
+    items: [
+      ["1379734508", "Bunny with a carrot"],
+      ["1412372902", "Storybook rabbit"],
+      ["4477558742", "Flower-crowned bunnies"],
+      ["1682970223", "Bunny family, set of six"],
+      ["930419202", "Bird and nest"],
+      ["928912772", "Floral wreath monogram"],
+      ["1391514752", "Ruffled bunny napkin"],
+      ["1412379390", "Rabbit in blue"],
+    ],
+  },
+  {
+    key: 'table',
+    label: "Beyond napkins",
+    intro: "Placemats, table runners, tea towels and coasters in the same linen.",
+    section: null,
+    items: [
+      ["1621199385", "Ruffled linen placemat"],
+      ["4585300645", "Velvet ruffle placemats"],
+      ["4541938693", "Pomegranate and bird runner"],
+      ["4306225895", "Ruffled linen runner"],
+      ["4540716352", "Sunflower tea towel"],
+      ["4630863333", "Labrador tea towel"],
+      ["1430332588", "Wildflower tea towel"],
+      ["4597153099", "Mahjong coasters"],
+    ],
+  },
+];
+
+/** Photos for the gallery: [file in public/photos, Etsy listing, width, height, what it shows]. */
+export const GALLERY = [
+  ["4540318726_g3", "4540318726", 1140, 855, "A white linen napkin with tone-on-tone initials in a gold ring on a pink plate"],
+  ["4536550089_g5", "4536550089", 1140, 1520, "Close view of an ivory monogram in an oval frame of embroidered roses"],
+  ["4412107258_g2", "4412107258", 1140, 1140, "A napkin with an embroidered oak leaf on a plate among greenery"],
+  ["4544976604_g2", "4544976604", 1140, 1140, "A scalloped linen placemat with blue embroidered roses under a teacup"],
+  ["4524158980_g1", "4524158980", 1140, 1140, "A place setting with an ivory napkin tied with a ribbon"],
+  ["1424303516_g4", "1424303516", 1140, 989, "A white napkin with a bee in a laurel wreath, in a woven napkin ring"],
+  ["4536550089_g1", "4536550089", 1140, 1140, "A place setting with a monogrammed napkin tied with ribbon on scalloped plates"],
+  ["4544976604_g3", "4544976604", 1140, 1140, "Close view of blue roses embroidered on linen"],
+  ["4311506225_g2", "4311506225", 1140, 1140, "A napkin embroidered with wildflowers, tied with ribbon on a plate"],
+  ["4540307650_g2", "4540307650", 1140, 1710, "A folded napkin with a black botanical monogram on a gold-rimmed plate"],
+  ["4524158980_g4", "4524158980", 1140, 1140, "Close view of an ivory corner scroll embroidered on natural linen"],
+  ["4311506225_g4", "4311506225", 1140, 1520, "A table set with a wildflower napkin, candles and lily of the valley"],
+];
+
+/** Reviews as customers wrote them on Etsy (first name as Etsy shows it, and what they bought). */
+export const REVIEWS = [
+  ["These gorgeous napkins are even prettier in real life. They are beautifully stitched. Highly recommend this shop!", "C.", "Star of David napkins"],
+  ["I have been looking for beautiful Christmas placemats for years - these are beautiful!! Very well made, arrived quickly.", "Marijan", "Christmas placemats"],
+  ["This was a fantastic gift for our friends' wedding. Very good quality and detailing.", "Allie", "Wedding monogram napkins"],
+  ["The napkins perfectly match my great aunt's China pattern.", "Gwen", "Tea rose napkins"],
+  ["Absolutely beautiful and excellently crafted, and I especially loved the extremely friendly contact with Lena. A definite recommendation.", "Jessica", "Translated from German"],
+  ["These are exquisite napkins. Very beautiful and well made.", "Becky", "Star of David napkins"],
+];
