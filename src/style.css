@@ -268,6 +268,67 @@ h3 {
   margin: 0.3rem -0.5em 0 0;
 }
 
+/* The shop page has no hero under its header: the bar is solid from the start. */
+.site.is-solid {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+.site.is-solid::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.site-nav a[aria-current] {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.cart-button,
+.shop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+  font: 400 0.7rem var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.shop-link {
+  display: none;
+}
+.cart-button .bag {
+  display: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.cart-button output {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.45rem;
+  height: 1.45rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  letter-spacing: 0;
+  font-size: 0.66rem;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.cart-button.has-items output {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
 /* ---------- The journey: hero, then the napkin unfolds as the page scrolls ---------- */
 
 #linen-holder {
@@ -816,7 +877,8 @@ input::placeholder {
   color: var(--muted);
   opacity: 0.55;
 }
-#letters {
+#letters,
+.letters-input {
   font-size: clamp(2.6rem, 5vw, 4.2rem);
   font-weight: 300;
   letter-spacing: 0.12em;
@@ -1313,5 +1375,320 @@ input::placeholder {
   .scroll-hint::after,
   .design-grid-photos li {
     animation: none;
+  }
+}
+
+/* ---------- The cart ---------- */
+
+.cart-panel {
+  margin: 0 0 0 auto;
+  width: min(30rem, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.cart-panel[open] {
+  animation: cart-in 0.5s var(--ease);
+}
+@keyframes cart-in {
+  from {
+    transform: translateX(2.5rem);
+    opacity: 0;
+  }
+}
+.cart-panel::backdrop {
+  background: rgb(42 34 28 / 0.28);
+  backdrop-filter: blur(2px);
+}
+.cart-inner {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  padding: 1.6rem clamp(1.25rem, 3vw, 2.2rem) 2rem;
+}
+.cart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.cart-head h2 {
+  font-size: 2rem;
+}
+.cart-close {
+  border: 0;
+  background: none;
+  font: 300 2rem/1 var(--serif);
+  color: var(--ink);
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+}
+.cart-lines {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cart-line {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: 1.1rem;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.cart-line .mat {
+  align-self: start;
+  padding: 0.3rem;
+}
+.cart-line-title {
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.cart-line-variant,
+.cart-line-details {
+  font-size: 1rem;
+  color: var(--muted);
+}
+.cart-line-details span {
+  font: 400 0.62rem var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.cart-line-foot {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 0.7rem;
+}
+.cart-line-price {
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+.cart-remove {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--muted);
+  font: 400 0.62rem var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+}
+.stepper button {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 300 1.3rem/1 var(--serif);
+  cursor: pointer;
+}
+.stepper output {
+  min-width: 1.8rem;
+  text-align: center;
+  font: 400 0.8rem var(--sans);
+}
+.cart-empty {
+  display: grid;
+  gap: 1.2rem;
+  align-content: start;
+  justify-items: start;
+  padding-top: 2rem;
+  color: var(--muted);
+}
+.cart-empty[hidden],
+.cart-foot[hidden] {
+  display: none;
+}
+.cart-foot {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.4rem;
+}
+.cart-foot dl {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.cart-foot dt {
+  font: 400 0.7rem var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cart-foot dd {
+  font-size: 1.6rem;
+}
+.cart-foot .button {
+  width: 100%;
+}
+
+/* ---------- The shop page ---------- */
+
+.shop-sheet {
+  padding-top: clamp(8rem, 14vw, 11rem);
+  min-height: 80vh;
+}
+.shop-sheet[hidden] {
+  display: none;
+}
+.shop-title {
+  font-size: clamp(3rem, 7vw, 6.2rem);
+  font-weight: 300;
+  line-height: 1;
+}
+.shop-title .caps {
+  display: block;
+}
+.shop-status:not(:empty) {
+  margin-top: 2rem;
+}
+.shop-grid {
+  margin-top: 2.6rem;
+}
+.design-price {
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+.sold-out {
+  color: var(--muted);
+}
+
+.product-back {
+  display: inline-block;
+  margin-bottom: 2.4rem;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.product-photos {
+  position: sticky;
+  top: 6rem;
+  display: grid;
+  gap: 0.8rem;
+}
+.product-thumbs {
+  display: flex;
+  gap: 0.6rem;
+}
+.product-thumbs button {
+  width: 4.6rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  background: var(--mat);
+  cursor: pointer;
+}
+.product-thumbs button[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+.product-thumbs img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.product-info {
+  display: grid;
+  gap: 2.2rem;
+}
+.product-info h1 {
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.05;
+}
+.product-price {
+  font-size: 1.7rem;
+  margin-top: -1rem;
+}
+.product-description {
+  color: var(--muted);
+  max-width: 34rem;
+  white-space: pre-line;
+}
+.product-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+}
+.product-buy .stepper button {
+  height: 3.25rem;
+}
+.product-added:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+}
+.product-added .text-link {
+  font: 400 0.66rem var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background-color: transparent;
+  border: 0;
+  padding: 0 0 0.35rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* The designer's own way to the cart. */
+.designer-buy {
+  display: grid;
+  gap: 1.2rem;
+  justify-items: start;
+}
+.designer-buy[hidden] {
+  display: none;
+}
+.designer-buy .product-buy .button {
+  margin: 0;
+}
+.designer-buy .product-price {
+  margin-top: 0;
+}
+#to-order.text-link {
+  justify-self: start;
+}
+
+@media (max-width: 900px) {
+  .shop-link {
+    display: inline-flex;
+  }
+}
+/* On a phone the cart is a bag with its count; the word stays for screen readers. */
+@media (max-width: 560px) {
+  .site-right {
+    gap: 0.9rem;
+  }
+  .cart-button .bag {
+    display: block;
+  }
+  .cart-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+  .product-photos {
+    position: static;
   }
 }

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shop · Elarinata Home</title>
+    <meta name="description" content="Embroidered linen napkins, placemats and table runners by Elarinata Home. Choose the size, the linen and your initial, and order online." />
+    <meta name="theme-color" content="#f1ece2" />
+    <link rel="alternate" hreflang="en" href="/shop/" vite-ignore />
+    <link rel="alternate" hreflang="pl" href="/pl/shop/" vite-ignore />
+    <link rel="alternate" hreflang="uk" href="/uk/shop/" vite-ignore />
+    <link rel="alternate" hreflang="x-default" href="/shop/" vite-ignore />
+    <script>
+      document.documentElement.classList.add('js');
+      // First visit with a Polish or Ukrainian browser goes to that page. A language picked by hand is remembered and wins.
+      try {
+        var code = localStorage.getItem('lang') || (navigator.language || '').slice(0, 2).toLowerCase();
+        if ((code === 'pl' || code === 'uk') && (location.pathname === '/' || location.pathname === '/shop/') && !/[?&]lang=/.test(location.search)) {
+          location.replace('/' + code + location.pathname + location.search + location.hash);
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body data-page="shop">
+    <a class="skip" href="#catalogue" data-i18n="skipShop">Skip to the pieces</a>
+
+    <header class="site is-solid">
+      <nav class="site-nav" aria-label="Sections">
+        <a href="/shop/" data-path="/shop/" aria-current="page" data-i18n="navShop">Shop</a>
+        <a href="/#designs" data-path="/#designs" data-i18n="navDesigns">Designs</a>
+        <a href="/#monogram" data-path="/#monogram" data-i18n="navMonogram">Monogram</a>
+        <a href="/#reviews" data-path="/#reviews" data-i18n="navReviews">Reviews</a>
+      </nav>
+      <a class="wordmark" href="/" data-path="/" aria-label="Home"><span data-shop="first">Elarinata</span><small data-shop="second">Home</small></a>
+      <div class="site-right">
+        <div class="langs" role="group" aria-label="Language">
+          <a href="/shop/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
+          <a href="/pl/shop/" hreflang="pl" lang="pl" aria-label="Polski">PL</a>
+          <a href="/uk/shop/" hreflang="uk" lang="uk" aria-label="Українська">UA</a>
+        </div>
+        <a class="link-cta" href="/#monogram" data-path="/#monogram" data-i18n="cta">Design your monogram</a>
+        <button type="button" class="cart-button" id="cart-button" aria-haspopup="dialog"><svg class="bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7h11l-.9 10.5H5.4z M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.1" /></svg><span class="cart-label" data-i18n="navCart">Cart</span> <output>0</output></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="sheet shop-sheet" id="catalogue">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="shopEyebrow">The shop</p>
+          <h1 class="shop-title"><em data-i18n="shopA">Ready to</em> <span class="caps" data-i18n="shopB">order</span></h1>
+          <p class="section-lede" data-i18n="shopLede">Each piece is embroidered for you after you order. Choose the size and the linen, add your initial where a design has one, and we stitch it in our workshop.</p>
+        </header>
+        <div class="tabs" role="tablist" aria-label="Collections" id="shop-tabs"></div>
+        <p class="status shop-status" id="shop-status" role="status"></p>
+        <ul class="design-grid-photos shop-grid" id="shop-grid"></ul>
+      </section>
+
+      <section class="sheet shop-sheet product" id="product" hidden></section>
+    </main>
+
+    <footer class="site-foot sheet">
+      <a class="wordmark big" href="/" data-path="/"><span data-shop="first">Elarinata</span><small data-shop="second">Home</small></a>
+      <ul id="foot-contact"></ul>
+      <p class="fine">© <span id="year">2026</span> <span data-shop="name">Elarinata Home</span></p>
+    </footer>
+
+    <script type="module" src="/src/shop.js"></script>
+  </body>
+</html>

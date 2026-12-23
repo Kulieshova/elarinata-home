@@ -15,8 +15,8 @@
       // First visit with a Polish or Ukrainian browser goes to that page. A language picked by hand is remembered and wins.
       try {
         var code = localStorage.getItem('lang') || (navigator.language || '').slice(0, 2).toLowerCase();
-        if ((code === 'pl' || code === 'uk') && location.pathname === '/' && !/[?&]lang=/.test(location.search)) {
-          location.replace('/' + code + '/' + location.hash);
+        if ((code === 'pl' || code === 'uk') && (location.pathname === '/' || location.pathname === '/shop/') && !/[?&]lang=/.test(location.search)) {
+          location.replace('/' + code + location.pathname + location.search + location.hash);
         }
       } catch (e) {}
     </script>
@@ -28,6 +28,7 @@
 
     <header class="site">
       <nav class="site-nav" aria-label="Sections">
+        <a href="/shop/" data-path="/shop/" data-i18n="navShop">Shop</a>
         <a href="#designs" data-i18n="navDesigns">Designs</a>
         <a href="#monogram" data-i18n="navMonogram">Monogram</a>
         <a href="#reviews" data-i18n="navReviews">Reviews</a>
@@ -41,6 +42,8 @@
           <a href="/uk/" hreflang="uk" lang="uk" aria-label="Українська">UA</a>
         </div>
         <a class="link-cta" href="#monogram" data-i18n="cta">Design your monogram</a>
+        <a class="shop-link" href="/shop/" data-path="/shop/" data-i18n="navShop">Shop</a>
+        <button type="button" class="cart-button" id="cart-button" aria-haspopup="dialog"><svg class="bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7h11l-.9 10.5H5.4z M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.1" /></svg><span class="cart-label" data-i18n="navCart">Cart</span> <output>0</output></button>
       </div>
     </header>
 
@@ -171,6 +174,14 @@
               <div class="options dots" id="linens"></div>
             </fieldset>
 
+            <div class="designer-buy" id="designer-buy" hidden>
+              <div class="controls" id="designer-options"></div>
+              <p class="product-price" id="designer-price"></p>
+              <div class="product-buy" id="designer-actions">
+                <button type="button" class="button" id="designer-add" data-i18n="addToCartDesign">Add to cart</button>
+              </div>
+              <p class="product-added status" id="designer-added" role="status"></p>
+            </div>
             <a class="button" href="#order" id="to-order" data-i18n="toOrder">Request this design</a>
           </form>
         </div>
@@ -203,18 +214,18 @@
         <ol class="steps">
           <li class="reveal">
             <span class="numeral">I</span>
-            <h3 data-i18n="s1Title">Choose your design</h3>
-            <p data-i18n="s1Text">Make your monogram here or pick a design from the collection, and tell us how many pieces you need.</p>
+            <h3 data-i18n="s1Title">Choose your piece</h3>
+            <p data-i18n="s1Text">Pick a design in the shop or make your monogram here, then choose the size, the linen and the thread.</p>
           </li>
           <li class="reveal">
             <span class="numeral">II</span>
-            <h3 data-i18n="s2Title">We reply with a quote</h3>
-            <p data-i18n="s2Text">You get a preview of your design, the price, and when it will be ready.</p>
+            <h3 data-i18n="s2Title">Order online</h3>
+            <p data-i18n="s2Text">Pay securely at checkout. For a larger or unusual order, ask us for a quote instead.</p>
           </li>
           <li class="reveal">
             <span class="numeral">III</span>
-            <h3 data-i18n="s3Title">We stitch your order</h3>
-            <p data-i18n="s3Text">Each piece is embroidered, washed and pressed in our workshop.</p>
+            <h3 data-i18n="s3Title">We stitch it for you</h3>
+            <p data-i18n="s3Text">Every piece is embroidered to order, then washed and pressed in our workshop.</p>
           </li>
           <li class="reveal">
             <span class="numeral">IV</span>
