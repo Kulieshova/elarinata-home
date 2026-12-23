@@ -10,8 +10,8 @@ import '@fontsource/jost/400.css';
 import '@fontsource/jost/500.css';
 import '@fontsource/great-vibes/400.css';
 import './style.css';
-import { createLinen, STYLES, SIZE, MONO, QUARTER } from './linen.js';
-import { ETSY, COLLECTIONS, GALLERY, REVIEWS } from './catalog.js';
+import { createLinen, STYLES, SIZE, MONO, QUARTER, PLACES } from './linen.js';
+import { ETSY, COLLECTIONS, GALLERY, REVIEWS, THREADS, THREAD_PICKS, THREAD_GROUPS } from './catalog.js';
 import { t, named, fromCatalog, applyLanguage } from './i18n.js';
 
 // Before anything is measured or built, so the Polish and Ukrainian pages lay out with their own words.
@@ -35,30 +35,21 @@ const SHOP = {
 };
 SHOP.name = `${SHOP.first} ${SHOP.second}`.trim();
 
-const THREADS = [
-  ['Ivory', '#e9dfc8'],
-  ['Champagne', '#c9af84'],
-  ['Antique gold', '#8c6e45'],
-  ['Taupe', '#85776a'],
-  ['Sage', '#7b8a6c'],
-  ['French blue', '#4a6c9b'],
-  ['Navy', '#1f2e4d'],
-  ['Burgundy', '#6e2a35'],
-  ['Charcoal', '#3a3836'],
-];
 const LINENS = [
   ['White', '#fbfaf6'],
   ['Ivory', '#f1eadc'],
   ['Oatmeal', '#d9ccb4'],
   ['Sky', '#d7e2ec'],
 ];
-const EDGES = ['Hemstitch', 'Plain hem', 'Satin border'];
 // English names double as keys; `named` gives each in the page's language.
 const STYLE_NAMES = { script: 'Script', italic: 'Italic', roman: 'Roman' };
 const FRAME_NAMES = { none: 'No frame', laurel: 'Laurel', ring: 'Ring' };
+const PLACE_NAMES = { right: 'Bottom right', center: 'Bottom centre', left: 'Bottom left', diagonal: 'Diagonal' };
 
 // What the napkin starts with, until the customer chooses otherwise.
-const START = { style: 'script', frame: 'none', thread: 'Antique gold', linen: 'White', edge: 0 };
+const START = { style: 'script', frame: 'none', thread: 16, linen: 'White', place: 'right' };
+// Every napkin is finished with a plain hem for now (the 3D napkin can also draw hemstitch, 0, and a satin border, 2).
+const EDGE = 1;
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,34 +67,73 @@ document.getElementById('year').textContent = String(new Date().getFullYear());
 
 const design = { letters: 'EH', ...START };
 const colourOf = (list, name) => (list.find(([n]) => n === name) ?? list[0])[1];
+const threadOf = (number) => THREADS.find(([n]) => n === number) ?? THREADS[0];
+/** A thread as customers order it: its number on the shop's chart, then its name. */
+const threadName = (number) => `${number} · ${named(threadOf(number)[1])}`;
 
 const designer = document.getElementById('designer');
+/** Colour swatches as radios; `more` marks those kept behind "All colours". */
 function dots(holder, name, list) {
-  for (const [label, hex] of list) {
+  for (const { value, label, hex, more } of list) {
     const el = document.createElement('label');
-    el.title = named(label);
-    el.innerHTML = `<input type="radio" name="${name}" value="${label}" aria-label="${named(label)}" /><span style="--dot:${hex}"></span>`;
+    el.title = label;
+    if (more) el.dataset.more = '';
+    el.innerHTML = `<input type="radio" name="${name}" value="${value}" aria-label="${label}" /><span style="--dot:${hex}"></span>`;
     holder.append(el);
   }
 }
-dots(document.getElementById('threads'), 'thread', THREADS);
-dots(document.getElementById('linens'), 'linen', LINENS);
+// One row per colour family, named once the whole chart is open.
+const threadDots = document.getElementById('threads');
+for (const [family, numbers] of THREAD_GROUPS) {
+  const row = document.createElement('div');
+  row.className = 'options dots thread-family';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', named(family));
+  dots(row, 'thread', numbers.map((n) => ({ value: n, label: threadName(n), hex: threadOf(n)[2], more: !THREAD_PICKS.includes(n) })));
+  const name = document.createElement('p');
+  name.className = 'family-name';
+  name.textContent = named(family);
+  threadDots.append(name, row);
+}
+dots(document.getElementById('linens'), 'linen', LINENS.map(([n, hex]) => ({ value: n, label: named(n), hex })));
+
+const moreThreads = document.getElementById('more-threads');
+function showAllThreads(all) {
+  threadDots.classList.toggle('is-all', all);
+  moreThreads.setAttribute('aria-expanded', String(all));
+  moreThreads.textContent = all ? t('threadsFewer') : t('threadsAll', { count: THREADS.length });
+}
+showAllThreads(false);
+moreThreads.addEventListener('click', () => showAllThreads(!threadDots.classList.contains('is-all')));
+// With so many threads, pointing at one names it; leaving shows the chosen one again.
+const threadOutput = document.getElementById('thread-name');
+threadDots.addEventListener('pointerover', (event) => {
+  const input = event.target.closest('label')?.querySelector('input');
+  if (input) threadOutput.textContent = threadName(Number(input.value));
+});
+threadDots.addEventListener('pointerleave', () => (threadOutput.textContent = threadName(design.thread)));
 
 function showDesign() {
-  designer.elements.letters.value = design.letters;
-  for (const key of ['style', 'frame', 'thread', 'linen', 'edge']) designer.elements[key].value = String(design[key]);
-  document.getElementById('thread-name').textContent = named(design.thread);
+  // Letters are stitched as capitals; rewriting the field keeps the caret where the customer was typing.
+  const field = designer.elements.letters;
+  if (field.value !== design.letters) {
+    const at = field.selectionStart;
+    field.value = design.letters;
+    if (document.activeElement === field) field.setSelectionRange(at, at);
+  }
+  for (const key of ['style', 'frame', 'thread', 'linen', 'place']) designer.elements[key].value = String(design[key]);
+  threadOutput.textContent = threadName(design.thread);
   document.getElementById('linen-name').textContent = named(design.linen);
   const sample = [...design.letters].slice(0, 2).join('') || 'EH';
   for (const el of document.querySelectorAll('.sample')) {
-    el.textContent = el.classList.contains('sample-script') ? sample[0].toUpperCase() + sample.slice(1).toLowerCase() : sample.toUpperCase();
+    el.textContent = sample.toUpperCase();
   }
   const rows = [
-    [t('sumLetters'), STYLES[design.style].caps ? design.letters.toUpperCase() : design.letters],
+    [t('sumLetters'), design.letters],
     [t('sumStyle'), `${named(STYLE_NAMES[design.style])}, ${named(FRAME_NAMES[design.frame]).toLowerCase()}`],
-    [t('sumThread'), named(design.thread)],
+    [t('sumThread'), threadName(design.thread)],
     [t('sumLinen'), named(design.linen)],
-    [t('sumEdge'), named(EDGES[design.edge])],
+    [t('sumPlace'), named(PLACE_NAMES[design.place])],
   ];
   document.getElementById('summary').replaceChildren(
     ...rows.flatMap(([k, v]) => {
@@ -120,9 +150,9 @@ const summaryLine = () =>
     letters: design.letters,
     style: named(STYLE_NAMES[design.style]),
     frame: named(FRAME_NAMES[design.frame]).toLowerCase(),
-    thread: named(design.thread),
+    thread: threadName(design.thread),
     linen: named(design.linen),
-    edge: named(EDGES[design.edge]).toLowerCase(),
+    place: named(PLACE_NAMES[design.place]).toLowerCase(),
   });
 
 // ---------- The linen ----------
@@ -154,16 +184,17 @@ async function applyDesign() {
     letters: design.letters,
     style: design.style,
     frame: design.frame,
-    thread: colourOf(THREADS, design.thread),
+    thread: threadOf(design.thread)[2],
     linen: colourOf(LINENS, design.linen),
-    edge: design.edge,
+    edge: EDGE,
+    place: placeShown(),
   });
 }
 
 designer.addEventListener('input', (event) => {
   const { name, value } = event.target;
   if (!name) return;
-  design[name] = name === 'edge' ? Number(value) : name === 'letters' ? value.replace(/\s+/g, '').slice(0, 3) : value;
+  design[name] = name === 'thread' ? Number(value) : name === 'letters' ? [...value.replace(/\s+/g, '')].slice(0, 3).join('').toUpperCase() : value;
   applyDesign();
   if (name === 'letters' || name === 'style' || name === 'frame') setView(view.name === 'open' ? 'open' : view.name);
 });
@@ -304,10 +335,15 @@ function poseAt(p) {
 // ---------- The designer's preview ----------
 
 const view = { name: 'folded' };
+// A monogram in the corner shows on the napkin folded in four; one along the bottom edge needs it
+// folded only in half. The diagonal one is turned so its letters stand upright.
 const VIEWS = {
-  folded: () => ({ open: 0, target: [QUARTER.x, QUARTER.y, -0.0105], dist: linen.fit(SIZE / 2, SIZE / 2, 0.66, 0.66), rot: [-0.16, -0.26, 0.04] }),
+  folded: (place) =>
+    place.quarter
+      ? { open: 0, target: [QUARTER.x, QUARTER.y, -0.0105], dist: linen.fit(SIZE / 2, SIZE / 2, 0.66, 0.66) * (place.angle ? 1.3 : 1), rot: [-0.16, -0.26, 0.04 - place.angle] }
+      : { open: 0.5, target: [0, QUARTER.y, -0.004], dist: linen.fit(SIZE, SIZE / 2, 0.8, 0.66), rot: [-0.16, -0.2, 0.03] },
   open: () => ({ open: 1, target: [0, 0, 0], dist: linen.fit(SIZE, SIZE, 0.84, 0.84), rot: [-0.1, -0.1, 0.02] }),
-  close: () => ({ open: 0, target: [MONO.x, MONO.y, 0], dist: linen.fit(MONO.size, MONO.size, 0.92, 0.92), rot: [-0.34, 0.22, 0.03] }),
+  close: (place) => ({ open: place.quarter ? 0 : 0.5, target: [place.x, place.y, 0], dist: linen.fit(MONO.size, MONO.size, 0.92, 0.92), rot: [-0.34, 0.22, 0.03 - place.angle] }),
 };
 let shown = null; // the preview's pose as drawn, easing toward the chosen view
 function setView(name) {
@@ -344,9 +380,12 @@ window.addEventListener('pointermove', (event) => {
 
 let stage = '';
 let dpr = Math.min(window.devicePixelRatio || 1, 2);
+/** The chosen placement shows in the designer; the scroll story always ends on the corner monogram. */
+const placeShown = () => PLACES[stage === 'design' ? design.place : 'right'];
 function setStage(next) {
   if (next === stage) return;
   stage = next;
+  linen?.setDesign({ place: placeShown() });
   if (next === 'design') frame.append(canvas);
   else holder.append(canvas);
   sizeCanvas();
@@ -411,7 +450,7 @@ function tick(now) {
     linen.setOpen(pose.open, time, dt);
     linen.setPose(pose);
   } else {
-    const goal = VIEWS[view.name]();
+    const goal = VIEWS[view.name](placeShown());
     if (!shown) shown = { ...goal };
     const k = 1 - Math.exp(-dt * 3.2);
     shown.open += clamp(goal.open - shown.open, -dt * 0.7, dt * 0.7);

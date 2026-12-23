@@ -933,6 +933,81 @@ input::placeholder {
     0 0 0 3px var(--paper),
     0 0 0 4px var(--ink);
 }
+/* The full thread chart is long: a few favourites show until it is opened (and the chosen one always). */
+.threads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.thread-family {
+  gap: 0.6rem;
+}
+.threads label span {
+  width: 1.85rem;
+  height: 1.85rem;
+}
+/* Closed: the favourites (and the chosen one) in a single run, families unnamed. */
+.threads:not(.is-all) .thread-family {
+  display: contents;
+}
+.threads:not(.is-all) .family-name,
+.threads:not(.is-all) label[data-more]:not(:has(:checked)) {
+  display: none;
+}
+/* Open: each family on its own lines, named above. */
+.threads.is-all {
+  display: grid;
+  gap: 0.55rem;
+}
+.family-name {
+  margin: 0.7rem 0 0;
+  font: 400 0.62rem var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.family-name:first-child {
+  margin-top: 0;
+}
+.more {
+  justify-self: start;
+  border: 0;
+  background-color: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0 0 0.35rem;
+  margin-top: 0.3rem;
+}
+.places span {
+  gap: 0.7rem;
+}
+.places em {
+  font-style: normal;
+}
+/* A small napkin with the spot where the letters go. */
+.spot {
+  position: relative;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 1px solid currentColor;
+  opacity: 0.8;
+  flex: none;
+}
+.spot::after {
+  content: '';
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0.26rem;
+  height: 0.26rem;
+  background: currentColor;
+  translate: -50% -50%;
+}
+.spot-turned::after {
+  width: 0.36rem;
+  height: 0.14rem;
+  rotate: -45deg;
+}
 .controls .button {
   justify-self: start;
   margin-top: 0.6rem;

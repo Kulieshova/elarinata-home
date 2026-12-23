@@ -7,6 +7,16 @@ export const SIZE = 0.45; // metres, a dinner napkin
 const HALF = SIZE / 2;
 /** Where the monogram sits (the free corner of the folded square) and the side of its stitched area. */
 export const MONO = { x: 0.12, y: -0.12, size: 0.1 };
+/**
+ * Where a customer can have it stitched, as the shop offers: centre, and turn (radians, the letters'
+ * tops toward the middle of the napkin for the diagonal). `quarter` places show on the folded square.
+ */
+export const PLACES = {
+  right: { x: MONO.x, y: MONO.y, angle: 0, quarter: true },
+  center: { x: 0, y: MONO.y, angle: 0, quarter: false },
+  left: { x: -MONO.x, y: MONO.y, angle: 0, quarter: false },
+  diagonal: { x: 0.128, y: -0.128, angle: Math.PI / 4, quarter: true },
+};
 /** Centre of the quarter that stays in front when the napkin is folded. */
 export const QUARTER = { x: HALF / 2, y: -HALF / 2 };
 
@@ -151,7 +161,7 @@ function bakeYarn(size = 1024) {
 
 /** The lettering styles a customer can choose. Every face covers Latin and Cyrillic. */
 export const STYLES = {
-  script: { font: '"Great Vibes"', weight: 400, italic: false, caps: false, bold: 5, track: 0 },
+  script: { font: '"Great Vibes"', weight: 400, italic: false, caps: true, bold: 5, track: 0 },
   italic: { font: '"Cormorant Garamond"', weight: 600, italic: true, caps: true, bold: 3.5, track: 0.02 },
   roman: { font: '"Cormorant Garamond"', weight: 600, italic: false, caps: true, bold: 3.5, track: 0.1 },
 };
@@ -241,7 +251,7 @@ function drawMonogram(ctx, { letters, style, frame }) {
   const room = frame === 'none' ? 0.84 : 0.56;
   const font = (px) => `${st.italic ? 'italic ' : ''}${st.weight} ${px}px ${st.font}, serif`;
   // The classic three-letter monogram: the middle letter (the surname) stands taller.
-  const scaleOf = (i) => (chars.length === 3 && style !== 'script' && i === 1 ? 1.34 : 1);
+  const scaleOf = (i) => (chars.length === 3 && i === 1 ? 1.34 : 1);
   const base = 400;
   const measure = () => {
     let width = 0;
@@ -425,6 +435,14 @@ function clothMaterial(weave, yarn, emb) {
         uniform float uRelief;
         uniform vec2 uFoldAt;
         varying vec2 vCloth;
+        // A point on the cloth, in the monogram's own square (turned with it, 0…1, y down).
+        vec2 embAt( vec2 p ) {
+          vec2 d = p - uEmbRect.xy;
+          float c = cos( uEmbRect.w );
+          float s = sin( uEmbRect.w );
+          d = vec2( c * d.x + s * d.y, c * d.y - s * d.x );
+          return vec2( d.x, - d.y ) / uEmbRect.z + 0.5;
+        }
         void main() {`,
       )
       .replace(
@@ -437,7 +455,7 @@ function clothMaterial(weave, yarn, emb) {
         float yarn = texture2D( uYarn, vCloth / ( 2.0 * uHalf ) + 0.5 ).r;
         diffuseColor.rgb *= ( 0.6 + 0.5 * wv.b ) * ( 0.9 + 0.2 * yarn );
 
-        vec2 ec = vec2( vCloth.x - uEmbRect.x, uEmbRect.y - vCloth.y ) / uEmbRect.z + 0.5;
+        vec2 ec = embAt( vCloth );
         vec4 em = texture2D( uEmb, ec );
         float embIn = step( 0.0, ec.x ) * step( ec.x, 1.0 ) * step( 0.0, ec.y ) * step( ec.y, 1.0 );
         float embMask = em.a * embIn;
@@ -480,7 +498,7 @@ function clothMaterial(weave, yarn, emb) {
         diffuseColor.rgb *= 1.0 + 0.035 * hem;
         diffuseColor.rgb *= 1.0 - 0.3 * pucker;
         // Raised thread throws a small shadow on the linen, away from the light.
-        float thrown = texture2D( uEmb, ec - vec2( 0.0045, 0.0055 ), 1.5 ).a * embIn;
+        float thrown = texture2D( uEmb, embAt( vCloth + vec2( -0.0045, 0.0055 ) * uEmbRect.z ), 1.5 ).a * embIn;
         diffuseColor.rgb *= 1.0 - 0.34 * thrown * ( 1.0 - em.a );
         diffuseColor.rgb = mix( diffuseColor.rgb, uThread * ( 0.3 + 0.95 * em.b ), embMask );
         diffuseColor.rgb = mix( diffuseColor.rgb, uThread * satinTone, satinBand );
@@ -499,6 +517,7 @@ function clothMaterial(weave, yarn, emb) {
         /* glsl */ `
         vec3 mapN = vec3( ( wv.rg * 2.0 - 1.0 ) * normalScale, 1.0 );
         vec2 en = ( em.rg * 2.0 - 1.0 ) * vec2( 1.0, -1.0 ) * uRelief;
+        en = mat2( cos( uEmbRect.w ), sin( uEmbRect.w ), - sin( uEmbRect.w ), cos( uEmbRect.w ) ) * en;
         mapN.xy = mix( mapN.xy, en, embMask );
         // Pressed fold lines stay in the linen after it is opened.
         vec2 cr = ( vCloth - uFoldAt ) / 0.0034;
@@ -676,8 +695,9 @@ export function createLinen(canvas) {
 
   // ----- design -----
   const design = { letters: '', style: '', frame: '' };
-  function setDesign({ letters, style, frame, thread, linen, edge }) {
+  function setDesign({ letters, style, frame, thread, linen, edge, place }) {
     if (thread) U.uThread.value.set(thread);
+    if (place) U.uEmbRect.value.set(place.x, place.y, MONO.size, place.angle);
     if (linen) material.color.set(linen);
     if (edge !== undefined) U.uEdge.value = edge;
     if (letters === undefined) letters = design.letters;

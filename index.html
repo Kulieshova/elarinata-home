@@ -135,7 +135,7 @@
             <fieldset class="field">
               <legend data-i18n="fStyle">Lettering</legend>
               <div class="options styles">
-                <label><input type="radio" name="style" value="script" checked /><span class="sample sample-script">Eh</span><span data-i18n="styleScript">Script</span></label>
+                <label><input type="radio" name="style" value="script" checked /><span class="sample sample-script">EH</span><span data-i18n="styleScript">Script</span></label>
                 <label><input type="radio" name="style" value="italic" /><span class="sample sample-italic">EH</span><span data-i18n="styleItalic">Italic</span></label>
                 <label><input type="radio" name="style" value="roman" /><span class="sample sample-roman">EH</span><span data-i18n="styleRoman">Roman</span></label>
               </div>
@@ -152,21 +152,23 @@
 
             <fieldset class="field">
               <legend><span data-i18n="fThread">Thread</span> <output id="thread-name"></output></legend>
-              <div class="options dots" id="threads"></div>
+              <div class="threads" id="threads"></div>
+              <button type="button" class="text-link more" id="more-threads" aria-expanded="false" aria-controls="threads"></button>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend data-i18n="fPlace">Placement</legend>
+              <div class="options chips places">
+                <label><input type="radio" name="place" value="right" checked /><span><i class="spot" aria-hidden="true" style="--x: 74%; --y: 74%"></i><em data-i18n="placeRight">Bottom right</em></span></label>
+                <label><input type="radio" name="place" value="center" /><span><i class="spot" aria-hidden="true" style="--x: 50%; --y: 74%"></i><em data-i18n="placeCenter">Bottom centre</em></span></label>
+                <label><input type="radio" name="place" value="left" /><span><i class="spot" aria-hidden="true" style="--x: 26%; --y: 74%"></i><em data-i18n="placeLeft">Bottom left</em></span></label>
+                <label><input type="radio" name="place" value="diagonal" /><span><i class="spot spot-turned" aria-hidden="true" style="--x: 74%; --y: 74%"></i><em data-i18n="placeDiagonal">Diagonal</em></span></label>
+              </div>
             </fieldset>
 
             <fieldset class="field">
               <legend><span data-i18n="fLinen">Linen</span> <output id="linen-name"></output></legend>
               <div class="options dots" id="linens"></div>
-            </fieldset>
-
-            <fieldset class="field">
-              <legend data-i18n="fEdge">Edge</legend>
-              <div class="options chips">
-                <label><input type="radio" name="edge" value="0" checked /><span data-i18n="edgeHemstitch">Hemstitch</span></label>
-                <label><input type="radio" name="edge" value="1" /><span data-i18n="edgePlain">Plain hem</span></label>
-                <label><input type="radio" name="edge" value="2" /><span data-i18n="edgeBorder">Satin border</span></label>
-              </div>
             </fieldset>
 
             <a class="button" href="#order" id="to-order" data-i18n="toOrder">Request this design</a>
