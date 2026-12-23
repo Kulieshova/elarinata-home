@@ -14,6 +14,28 @@ export const ETSY = {
   designs: '250',
 };
 
+// The shop's details. Fill these in and the pages, the footer and the order form start using them.
+// `formEndpoint` is a form service address that accepts a POST (Formspree, Web3Forms, your own);
+// without one, requests open the customer's email app addressed to `email`.
+// `shopify`: the store's myshopify.com address and its Storefront API token (Shopify admin › Sales
+// channels › Headless). The token is a public one, made to sit in a website. Until both are filled
+// in, the shop shows the sample pieces below and the cart cannot check out.
+export const SHOP = {
+  first: 'Elarinata',
+  second: 'Home',
+  email: '',
+  phone: '',
+  formEndpoint: '',
+  shopify: { domain: '', token: '', version: '2026-10' },
+  links: [
+    ['Etsy', ETSY.shop],
+    ['Instagram', 'https://www.instagram.com/rannia_ptashka/'],
+    ['Pinterest', 'https://www.pinterest.com/kuleshova_elena/'],
+    ['YouTube', 'https://youtube.com/@elarinata_home'],
+  ],
+};
+SHOP.name = `${SHOP.first} ${SHOP.second}`.trim();
+
 export const COLLECTIONS = [
   {
     key: 'monograms',
@@ -319,4 +341,35 @@ export const THREAD_GROUPS = [
   ['Greens', [99, 98, 20, 108, 109, 107, 110, 106, 90, 103, 104, 102, 96, 105, 101, 29]],
   ['Olives & moss', [21, 25, 22, 24, 17, 26, 23, 100, 27, 28]],
   ['Greys & blacks', [122, 119, 121, 123, 65, 124, 125, 126, 118, 127, 128, 129]],
+];
+
+/** The Shopify product (by handle) that the monogram designer adds to the cart. */
+export const MONOGRAM_PRODUCT = 'monogram-napkins';
+/**
+ * Pieces shown until Shopify is connected: a few of the Etsy listings, with their sizes, linens, sets
+ * and prices as on Etsy in December 2026 (USD). shop.js turns each into a product as Shopify gives it.
+ * An option value is a name, or [name, price of one piece], or [name, { price }] for a whole set,
+ * or [name, { times }] for a set priced by the piece. `personalize` works as the tags do in Shopify.
+ */
+const SIZES = [['40 × 40 cm', 15], ['50 × 50 cm', 20]];
+const LINEN = ['White', 'Cream', 'Natural'];
+const PER_SET = [['Single napkin', { times: 1 }], ['Set of 4', { times: 4 }], ['Set of 6', { times: 6 }], ['Set of 8', { times: 8 }], ['Set of 12', { times: 12 }]];
+export const SAMPLE_PRODUCTS = [
+  { handle: MONOGRAM_PRODUCT, title: 'Monogram napkins', collection: 'monograms', etsy: null, images: ['4540318726_g3', '4536550089_g5'], options: [['Size', ...SIZES], ['How many', ...PER_SET]], personalize: ['letters', 'thread'], description: 'Your letters in the lettering, frame and thread you choose, made in the monogram designer.' },
+  { handle: 'scalloped-initial', etsy: '4532065250', collection: 'monograms', options: [['Size', ...SIZES], ['Linen', ...LINEN]], personalize: ['initial', 'thread'], description: 'Your initial inside an elegant scalloped frame, embroidered to order on European linen.' },
+  { handle: 'rose-frame-monogram', etsy: '4536551571', collection: 'monograms', options: [['Size', ...SIZES], ['Linen', ...LINEN]], personalize: ['letters', 'thread'], description: 'Your initial or monogram in a vintage frame of roses, stitched in the thread you choose.' },
+  { handle: 'two-letter-monogram', etsy: '1424251502', collection: 'monograms', options: [['Size', ['40 × 40 cm', 15], ['50 × 50 cm', 19.56]], ['Linen', ...LINEN]], personalize: ['letters', 'thread'], description: 'Two initials, intertwined in an ornate vintage-style monogram.' },
+  { handle: 'name-place-napkin', etsy: '4577295896', collection: 'weddings', options: [['Size', ...SIZES], ['Linen', ...LINEN]], personalize: ['name', 'thread'], description: 'Each napkin embroidered with a guest’s name, for weddings and dinners where every place is set by name.' },
+  { handle: 'botanical-monogram', etsy: '4540307650', collection: 'weddings', options: [['Size', ...SIZES], ['Placement', 'Diagonal corner', 'Along the edge']], personalize: ['letters'], description: 'Your initials among a rose, a four-leaf clover and a maple leaf, for a wedding table to keep.' },
+  { handle: 'wildflower-name', etsy: '1726959744', collection: 'weddings', options: [['How many', ['Single napkin', { price: 15 }], ['Set of 6', { price: 90 }], ['Set of 8', { price: 120 }], ['Set of 12', { price: 168 }], ['Set of 24', { price: 312 }]], ['Name colour', 'Red', 'Lavender', 'Yellow']], personalize: ['name'], description: 'A sprig of wildflowers in the corner, with the names, initials or surname you choose.' },
+  { handle: 'wildflower-meadow-set', etsy: '4311506225', collection: 'florals', options: [['Size', ['40 × 40 cm', 60], ['50 × 50 cm', 80]], ['Linen', 'White', 'Ecru', 'Natural', 'Sand', 'Beige', 'Light gray', 'Powder pink', 'Lilac', 'Light blue', 'Sage']], personalize: [], description: 'A set of four napkins with a bouquet of poppies, lavender and forget-me-nots, in the linen colour you like.' },
+  { handle: 'blue-iris-set', etsy: '4536410712', collection: 'florals', price: 60, options: [], personalize: [], description: 'A set of four cotton napkins with delicate blue irises, for spring tables and afternoon tea.' },
+  { handle: 'lavender-napkin', etsy: '1028999154', collection: 'florals', price: 15, options: [], personalize: [], description: 'A lavender bouquet in soft purples and greens, framed with golden scrollwork.' },
+  { handle: 'scottish-thistle', etsy: '4531593018', collection: 'classics', options: [['Size', ...SIZES], ['Linen', ...LINEN]], personalize: [], description: 'The Scottish thistle, embroidered for tables that love the Highlands.' },
+  { handle: 'queen-bee', etsy: '1424303516', collection: 'classics', options: [['Size', ['15 × 15 cm', 10], ['40 × 40 cm', 15], ['46 × 46 cm', 17], ['50 × 50 cm', 20]]], personalize: ['thread'], description: 'A queen bee in a laurel wreath, a sign of a warm and prosperous home.' },
+  { handle: 'oak-leaf', etsy: '4412107258', collection: 'classics', options: [['How many', ['Single napkin', { price: 15 }], ['Set of 4', { price: 60 }], ['Set of 6', { price: 90 }], ['Set of 8', { price: 120 }], ['Set of 10', { price: 150 }], ['Set of 12', { price: 180 }], ['Set of 24', { price: 350 }], ['Set of 50', { price: 650 }]]], personalize: [], description: 'An oak leaf and acorn on heavy natural linen, from a single napkin to a set of fifty.' },
+  { handle: 'country-roses', etsy: '4474737524', collection: 'china', options: [['Size', ['30 × 30 cm', 12], ['40 × 40 cm', 15], ['50 × 50 cm', 20]], ['How many', ['Single napkin', { times: 1 }], ['Set of 4', { times: 4 }], ['Set of 6', { times: 6 }], ['Set of 8', { times: 8 }], ['Set of 12', { times: 12 }]]], personalize: ['initial'], description: 'A vintage bouquet of roses with your initial, to sit beside well-loved china.' },
+  { handle: 'czech-geese', etsy: '1029936398', collection: 'china', options: [['Goose', 'Goose 1', 'Goose 2', 'Goose 3', 'Goose 4', ['All four, set of 4', { times: 4 }]], ['Size', ['30 × 30 cm', 10], ['40 × 40 cm', 15], ['50 × 50 cm', 20]]], personalize: [], description: 'Four geese in folk ribbons, one on each napkin, for a farmhouse table.' },
+  { handle: 'wreath-monogram', etsy: '4381618767', collection: 'christmas', price: 15, options: [['Ribbon', 'Beige', 'Blue', 'Pink', 'Red']], personalize: ['letters'], description: 'Your initials in the centre of a green Christmas wreath, tied with the ribbon colour you choose.' },
+  { handle: 'nutcracker', etsy: '1727066489', collection: 'christmas', options: [['Colours', 'Blue and gold', 'Blue and silver', 'Red and gold', 'Green and red', 'Blue and pink', 'Soft pink'], ['Monogram thread', ['Silk', 17], ['Metallic', 18]]], personalize: ['letters'], description: 'A nutcracker with your two initials, in silk or metallic thread.' },
 ];

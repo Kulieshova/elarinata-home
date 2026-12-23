@@ -1,39 +1,11 @@
 import gsap from 'gsap';
 import Lenis from 'lenis';
-import '@fontsource/cormorant-garamond/300.css';
-import '@fontsource/cormorant-garamond/300-italic.css';
-import '@fontsource/cormorant-garamond/400.css';
-import '@fontsource/cormorant-garamond/400-italic.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/cormorant-garamond/600-italic.css';
-import '@fontsource/jost/400.css';
-import '@fontsource/jost/500.css';
-import '@fontsource/great-vibes/400.css';
-import './style.css';
 import { createLinen, STYLES, SIZE, MONO, QUARTER, PLACES } from './linen.js';
-import { ETSY, COLLECTIONS, GALLERY, REVIEWS, THREADS, THREAD_PICKS, THREAD_GROUPS } from './catalog.js';
-import { t, named, fromCatalog, applyLanguage } from './i18n.js';
+import { SHOP, COLLECTIONS, GALLERY, REVIEWS, ETSY } from './catalog.js';
+import { t, named, fromCatalog } from './i18n.js';
+// The header, footer, fonts, cart and thread chart are shared with the shop page.
+import { make, out, arrow, dots, threadOf, threadName, threadOrderName, threadPicker, loadMonogramProduct, optionFields, quantityStepper, variantFor, money, addToCart, openCart } from './shop.js';
 
-// Before anything is measured or built, so the Polish and Ukrainian pages lay out with their own words.
-applyLanguage();
-
-// The shop's details. Fill these in and the page, the footer and the order form start using them.
-// `formEndpoint` is a form service address that accepts a POST (Formspree, Web3Forms, your own);
-// without one, requests open the customer's email app addressed to `email`.
-const SHOP = {
-  first: 'Elarinata',
-  second: 'Home',
-  email: '',
-  phone: '',
-  formEndpoint: '',
-  links: [
-    ['Etsy', ETSY.shop],
-    ['Instagram', 'https://www.instagram.com/rannia_ptashka/'],
-    ['Pinterest', 'https://www.pinterest.com/kuleshova_elena/'],
-    ['YouTube', 'https://youtube.com/@elarinata_home'],
-  ],
-};
-SHOP.name = `${SHOP.first} ${SHOP.second}`.trim();
 
 const LINENS = [
   ['White', '#fbfaf6'],
@@ -57,61 +29,17 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, k) => a + (b - a) * k;
 const ease = (k) => k * k * k * (k * (k * 6 - 15) + 10);
 
-for (const el of document.querySelectorAll('[data-shop]')) el.textContent = SHOP[el.dataset.shop];
 document.title = document.title.replace('Elarinata Home', SHOP.name);
-for (const el of document.querySelectorAll('[data-etsy]')) el.href = ETSY[el.dataset.etsy];
-for (const el of document.querySelectorAll('[data-etsy-text]')) el.textContent = ETSY[el.dataset.etsyText];
-document.getElementById('year').textContent = String(new Date().getFullYear());
 
 // ---------- The design being made ----------
 
 const design = { letters: 'EH', ...START };
 const colourOf = (list, name) => (list.find(([n]) => n === name) ?? list[0])[1];
-const threadOf = (number) => THREADS.find(([n]) => n === number) ?? THREADS[0];
-/** A thread as customers order it: its number on the shop's chart, then its name. */
-const threadName = (number) => `${number} · ${named(threadOf(number)[1])}`;
-
 const designer = document.getElementById('designer');
-/** Colour swatches as radios; `more` marks those kept behind "All colours". */
-function dots(holder, name, list) {
-  for (const { value, label, hex, more } of list) {
-    const el = document.createElement('label');
-    el.title = label;
-    if (more) el.dataset.more = '';
-    el.innerHTML = `<input type="radio" name="${name}" value="${value}" aria-label="${label}" /><span style="--dot:${hex}"></span>`;
-    holder.append(el);
-  }
-}
-// One row per colour family, named once the whole chart is open.
-const threadDots = document.getElementById('threads');
-for (const [family, numbers] of THREAD_GROUPS) {
-  const row = document.createElement('div');
-  row.className = 'options dots thread-family';
-  row.setAttribute('role', 'group');
-  row.setAttribute('aria-label', named(family));
-  dots(row, 'thread', numbers.map((n) => ({ value: n, label: threadName(n), hex: threadOf(n)[2], more: !THREAD_PICKS.includes(n) })));
-  const name = document.createElement('p');
-  name.className = 'family-name';
-  name.textContent = named(family);
-  threadDots.append(name, row);
-}
+const threadOutput = document.getElementById('thread-name');
+threadPicker(document.getElementById('threads'), document.getElementById('more-threads'), threadOutput, 'thread', () => design.thread);
 dots(document.getElementById('linens'), 'linen', LINENS.map(([n, hex]) => ({ value: n, label: named(n), hex })));
 
-const moreThreads = document.getElementById('more-threads');
-function showAllThreads(all) {
-  threadDots.classList.toggle('is-all', all);
-  moreThreads.setAttribute('aria-expanded', String(all));
-  moreThreads.textContent = all ? t('threadsFewer') : t('threadsAll', { count: THREADS.length });
-}
-showAllThreads(false);
-moreThreads.addEventListener('click', () => showAllThreads(!threadDots.classList.contains('is-all')));
-// With so many threads, pointing at one names it; leaving shows the chosen one again.
-const threadOutput = document.getElementById('thread-name');
-threadDots.addEventListener('pointerover', (event) => {
-  const input = event.target.closest('label')?.querySelector('input');
-  if (input) threadOutput.textContent = threadName(Number(input.value));
-});
-threadDots.addEventListener('pointerleave', () => (threadOutput.textContent = threadName(design.thread)));
 
 function showDesign() {
   // Letters are stitched as capitals; rewriting the field keeps the caret where the customer was typing.
@@ -200,15 +128,54 @@ designer.addEventListener('input', (event) => {
 });
 designer.addEventListener('submit', (event) => event.preventDefault());
 
-// ---------- Designs, gallery and reviews (from the Etsy shop) ----------
+// With the shop's monogram napkins on sale, the design goes straight into the cart, with every
+// choice written on the order; the quote request stays for anything larger or different.
+loadMonogramProduct()
+  .then((product) => {
+    if (!product) return;
+    const chosen = { ...(product.variants.find((v) => v.available) ?? product.variants[0]).options };
+    let quantity = 1;
+    const price = document.getElementById('designer-price');
+    const add = document.getElementById('designer-add');
+    const added = document.getElementById('designer-added');
+    const refresh = () => {
+      const variant = variantFor(product, chosen);
+      price.textContent = variant ? money(variant.price) : '';
+      add.disabled = !variant?.available;
+    };
+    document.getElementById('designer-options').append(...optionFields(product, chosen, refresh));
+    document.getElementById('designer-actions').prepend(quantityStepper((n) => (quantity = n)));
+    add.addEventListener('click', () => {
+      const variant = variantFor(product, chosen);
+      if (!variant?.available) return;
+      if (!design.letters) {
+        designer.elements.letters.focus();
+        return;
+      }
+      addToCart({
+        product,
+        variant,
+        quantity,
+        attributes: [
+          ['Letters', design.letters],
+          ['Lettering', STYLE_NAMES[design.style]],
+          ['Frame', FRAME_NAMES[design.frame]],
+          ['Thread', threadOrderName(design.thread)],
+          ['Linen', design.linen],
+          ['Placement', PLACE_NAMES[design.place]],
+        ],
+      });
+      added.replaceChildren(make('span', { textContent: t('addedToCart') }), make('button', { type: 'button', className: 'text-link', textContent: t('viewCart'), onclick: openCart }));
+    });
+    refresh();
+    document.getElementById('designer-buy').hidden = false;
+    const quote = document.getElementById('to-order');
+    quote.className = 'text-link';
+    quote.textContent = t('designerOr');
+  })
+  .catch((error) => console.warn(error));
 
-const make = (tag, props = {}, ...children) => {
-  const el = Object.assign(document.createElement(tag), props);
-  el.append(...children);
-  return el;
-};
-const out = (href, props, ...children) => make('a', { href, target: '_blank', rel: 'noopener', ...props }, ...children);
-const arrow = () => make('span', { ariaHidden: 'true', textContent: ' ↗' });
+// ---------- Designs, gallery and reviews (from the Etsy shop) ----------
 
 const tabs = document.getElementById('design-tabs');
 const grid = document.getElementById('design-grid');
@@ -559,16 +526,6 @@ form.addEventListener('submit', async (event) => {
   }
   status.textContent = t('unconnected');
 });
-
-const contact = document.getElementById('foot-contact');
-const contactRows = [
-  SHOP.email && [SHOP.email, `mailto:${SHOP.email}`],
-  SHOP.phone && [SHOP.phone, `tel:${SHOP.phone.replace(/[^+\d]/g, '')}`],
-  ...SHOP.links,
-].filter(Boolean);
-for (const [text, href] of contactRows) {
-  contact.append(make('li', {}, href.startsWith('http') ? out(href, {}, text, arrow()) : make('a', { href, textContent: text })));
-}
 
 // ---------- Start ----------
 

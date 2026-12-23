@@ -15,8 +15,8 @@
       // First visit with a Polish or Ukrainian browser goes to that page. A language picked by hand is remembered and wins.
       try {
         var code = localStorage.getItem('lang') || (navigator.language || '').slice(0, 2).toLowerCase();
-        if ((code === 'pl' || code === 'uk') && location.pathname === '/' && !/[?&]lang=/.test(location.search)) {
-          location.replace('/' + code + '/' + location.hash);
+        if ((code === 'pl' || code === 'uk') && (location.pathname === '/' || location.pathname === '/shop/') && !/[?&]lang=/.test(location.search)) {
+          location.replace('/' + code + location.pathname + location.search + location.hash);
         }
       } catch (e) {}
     </script>
@@ -28,6 +28,7 @@
 
     <header class="site">
       <nav class="site-nav" aria-label="Sections">
+        <a href="/shop/" data-path="/shop/" data-i18n="navShop">Shop</a>
         <a href="#designs" data-i18n="navDesigns">Designs</a>
         <a href="#monogram" data-i18n="navMonogram">Monogram</a>
         <a href="#reviews" data-i18n="navReviews">Reviews</a>
@@ -41,6 +42,8 @@
           <a href="/uk/" hreflang="uk" lang="uk" aria-label="Українська">UA</a>
         </div>
         <a class="link-cta" href="#monogram" data-i18n="cta">Design your monogram</a>
+        <a class="shop-link" href="/shop/" data-path="/shop/" data-i18n="navShop">Shop</a>
+        <button type="button" class="cart-button" id="cart-button" aria-haspopup="dialog"><svg class="bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7h11l-.9 10.5H5.4z M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.1" /></svg><span class="cart-label" data-i18n="navCart">Cart</span> <output>0</output></button>
       </div>
     </header>
 
@@ -171,6 +174,14 @@
               <div class="options dots" id="linens"></div>
             </fieldset>
 
+            <div class="designer-buy" id="designer-buy" hidden>
+              <div class="controls" id="designer-options"></div>
+              <p class="product-price" id="designer-price"></p>
+              <div class="product-buy" id="designer-actions">
+                <button type="button" class="button" id="designer-add" data-i18n="addToCartDesign">Add to cart</button>
+              </div>
+              <p class="product-added status" id="designer-added" role="status"></p>
+            </div>
             <a class="button" href="#order" id="to-order" data-i18n="toOrder">Request this design</a>
           </form>
         </div>
