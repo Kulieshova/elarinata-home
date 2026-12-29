@@ -1692,3 +1692,65 @@ input::placeholder {
     position: static;
   }
 }
+
+/* ---------- Privacy ---------- */
+
+/* The line under the quote form and in the cart, linking the notice. */
+.form-note .text-link,
+.cart-foot .hint .text-link {
+  color: var(--ink);
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+.site-foot .fine a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* The notice: one calm reading column on the paper. */
+.legal {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-top: clamp(8rem, 14vw, 11rem);
+}
+.legal .shop-title {
+  margin: 1.4rem 0 2rem;
+}
+.legal .section-lede {
+  max-width: none;
+  font-size: 1.2rem;
+}
+.legal-date {
+  margin-top: 1rem;
+  font: 400 0.7rem var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.legal h2 {
+  margin: 3.4rem 0 1rem;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.05;
+}
+.legal h3 {
+  margin: 1.8rem 0 0.4rem;
+  font: 500 0.78rem var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.legal p,
+.legal li {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.legal p {
+  margin: 0.7rem 0 0;
+}
+.legal ul {
+  margin: 0.7rem 0 0;
+  padding-left: 1.2rem;
+}
+.legal li + li {
+  margin-top: 0.45rem;
+}

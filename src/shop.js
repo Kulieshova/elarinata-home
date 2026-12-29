@@ -333,7 +333,7 @@ const cartFoot = make(
   'div',
   { className: 'cart-foot' },
   make('dl', {}, make('dt', { textContent: t('cartSubtotal') }), subtotal),
-  make('p', { className: 'hint', textContent: t('cartNote') }),
+  make('p', { className: 'hint' }, `${t('cartNote')} `, make('a', { className: 'text-link', href: localPath('/privacy/'), textContent: t('cartPrivacy') })),
   checkoutButton,
   cartStatus,
 );
