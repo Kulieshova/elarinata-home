@@ -118,6 +118,53 @@ const PL = {
   oSend: 'Wyślij zapytanie',
   oEtsy: 'Wolisz zamówić przez Etsy?',
   oEtsyLink: 'Poproś tam o zamówienie indywidualne',
+  skipPrivacy: 'Przejdź do treści',
+  privacyNote: 'Twoje dane wykorzystamy wyłącznie, aby odpowiedzieć na zapytanie.',
+  privacyLink: 'Polityka prywatności',
+  pvLabel: 'Prywatność',
+  pvTitle: 'Polityka prywatności',
+  pvIntro: 'Jak Elarinata Home przetwarza dane osobowe, które przekazujesz przez tę stronę, zgodnie z ogólnym rozporządzeniem o ochronie danych (RODO). Dotyczy strony głównej, projektanta monogramu, sklepu i kasy.',
+  pvUpdated: 'Ostatnia aktualizacja: 29 grudnia 2026',
+  pvWhoT: 'Kto odpowiada za Twoje dane',
+  pvWho: 'Administratorem Twoich danych osobowych jest Olena Kulieshova, prowadząca działalność gospodarczą pod firmą Olena Kulieshova ELARINATA, ul. Ogrodnicza 19A, 84-252 Orle, NIP 588-254-04-38, REGON 543452010.',
+  pvContact: 'We wszystkich sprawach dotyczących danych napisz do nas na ten adres lub skorzystaj z danych kontaktowych na dole strony.',
+  pvWhatT: 'Jakie dane zbieramy, w jakim celu i na jakiej podstawie',
+  pvAskT: 'Gdy prosisz o wycenę',
+  pvAsk: 'Otrzymujemy Twoje imię, adres e-mail, informację, co chcesz zamówić (rodzaj, liczbę sztuk i termin), zaprojektowany monogram oraz wszystko, co dopiszesz. Wykorzystujemy je, aby odpowiedzieć, przygotować wycenę, a jeśli złożysz zamówienie, aby wykonać i dostarczyć Twoje tekstylia.',
+  pvAskBasis: 'Podstawa prawna: działania podejmowane na Twoje żądanie przed zawarciem umowy oraz wykonanie umowy (art. 6 ust. 1 lit. b RODO). W przypadku pytań, które nie prowadzą do zamówienia: nasz prawnie uzasadniony interes, jakim jest udzielenie odpowiedzi (art. 6 ust. 1 lit. f RODO).',
+  pvAskHow: 'Formularz wyceny niczego nie wysyła na serwer. Otwiera Twoją aplikację pocztową z wpisanym zapytaniem, a my otrzymujemy je jako zwykły e-mail, gdy klikniesz „Wyślij”.',
+  pvShopT: 'Gdy kupujesz w sklepie',
+  pvShop: 'Koszyk pozostaje w Twojej przeglądarce, dopóki nie klikniesz „Przejdź do kasy”. Wtedy jego zawartość, w tym wybrane inicjały, imiona i kolory nici, trafia do Shopify, który obsługuje naszą kasę. Tam podajesz imię i nazwisko, adres dostawy, adres e-mail, numer telefonu, jeśli chcesz, oraz dane płatności. Otrzymujemy zamówienie z tymi danymi, z wyjątkiem danych karty lub konta płatniczego, które widzi tylko operator płatności. Wykorzystujemy je, aby wykonać, wysłać i zafakturować zamówienie oraz odpowiadać na pytania o nie.',
+  pvShopBasis: 'Podstawa prawna: umowa sprzedaży (art. 6 ust. 1 lit. b RODO) oraz nasze obowiązki wynikające z polskiego prawa podatkowego i rachunkowego (art. 6 ust. 1 lit. c RODO).',
+  pvShopCookies: 'Strony kasy prowadzi Shopify i zapisuje na nich pliki cookie potrzebne do bezpiecznej obsługi zamówienia i płatności. Opisuje je we własnej polityce prywatności i plików cookie.',
+  pvClaimT: 'W razie sporu',
+  pvClaim: 'Możemy wykorzystać korespondencję i dane zamówienia do ustalenia, dochodzenia lub obrony roszczeń. Podstawa prawna: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).',
+  pvVisitT: 'Gdy odwiedzasz stronę',
+  pvVisit: 'Serwery naszego dostawcy hostingu przetwarzają Twój adres IP, rodzaj przeglądarki i czas każdego zapytania, aby wyświetlić stronę i chronić ją przed nadużyciami. Podstawa prawna: nasz prawnie uzasadniony interes w działającej i bezpiecznej stronie (art. 6 ust. 1 lit. f RODO).',
+  pvCookiesT: 'Pliki cookie i pamięć przeglądarki',
+  pvCookies: 'Sama strona nie używa plików cookie, narzędzi analitycznych ani narzędzi reklamowych czy śledzących. Zapisuje w pamięci lokalnej przeglądarki dwie rzeczy: wybrany język i zawartość koszyka, aby czekały na Ciebie przy następnej wizycie. Pozostają na Twoim urządzeniu, dopóki nie przejdziesz do kasy lub nie usuniesz ich w ustawieniach przeglądarki. Czcionki i zdjęcia są wczytywane z tej strony, więc jej otwarcie nic nie wysyła do Google ani innych serwisów.',
+  pvWhomT: 'Komu przekazujemy dane',
+  pvWhom1: 'Shopify International Limited (Irlandia), który prowadzi nasz sklep i kasę oraz przetwarza dla nas dane zamówień.',
+  pvWhom2: 'Operator płatności wybrany przy kasie, który obsługuje płatność zgodnie z własną polityką prywatności.',
+  pvWhom3: 'Firma hostująca tę stronę oraz nasz dostawca poczty e-mail, który przechowuje wysyłane do nas wiadomości.',
+  pvWhom4: 'Gdy jest to potrzebne do realizacji zamówienia: nasze biuro rachunkowe oraz firma kurierska lub operator pocztowy, który je dostarcza.',
+  pvWhom5: 'Organy publiczne, gdy wymaga tego prawo.',
+  pvTransfer: 'Niektórzy z tych dostawców, w tym Shopify, mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym, na przykład w Kanadzie lub Stanach Zjednoczonych. Korzystamy wyłącznie z dostawców, u których takie przekazanie chroni decyzja Komisji Europejskiej stwierdzająca odpowiedni stopień ochrony (Kanada lub Ramy ochrony danych UE–USA dla firm z certyfikatem) albo standardowe klauzule umowne Komisji. Nigdy nie sprzedajemy Twoich danych.',
+  pvLinks: 'Strona zawiera linki do Etsy, Instagrama, Pinteresta i YouTube. Po przejściu pod link Twoje dane przetwarza dany serwis zgodnie z własną polityką prywatności. Jeśli kupujesz przez Etsy, Twoje dane jako administrator przetwarza także Etsy, a dane potrzebne do zamówienia otrzymujemy jako sprzedawca.',
+  pvKeepT: 'Jak długo przechowujemy dane',
+  pvKeep1: 'Wiadomości i zapytania, które nie prowadzą do zamówienia: do 12 miesięcy od naszego ostatniego kontaktu.',
+  pvKeep2: 'Zamówienia i faktury: 5 lat od końca roku, w którym upłynął termin płatności podatku, zgodnie z polskim prawem podatkowym.',
+  pvKeep3: 'Dane potrzebne do roszczeń: do ich przedawnienia.',
+  pvKeep4: 'Zapisy serwera o odwiedzinach: przez krótki okres ustalony przez dostawcę hostingu.',
+  pvRightsT: 'Twoje prawa',
+  pvRights: 'Możesz zażądać dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania oraz przeniesienia danych. W każdej chwili możesz wnieść sprzeciw wobec przetwarzania opartego na naszym prawnie uzasadnionym interesie. Napisz do nas, a odpowiemy w ciągu miesiąca.',
+  pvComplain: 'Masz też prawo wnieść skargę do organu nadzorczego: Prezesa Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa, uodo.gov.pl.',
+  pvMustT: 'Czy musisz podać dane?',
+  pvMust: 'Nie, ale bez imienia i adresu e-mail nie możemy odpowiedzieć, a bez adresu dostawy nie wyślemy zamówienia. Przy zamówieniu dane potrzebne do faktury są wymagane przez prawo.',
+  pvAutoT: 'Zautomatyzowane decyzje',
+  pvAuto: 'Nie podejmujemy wobec Ciebie decyzji wyłącznie w sposób zautomatyzowany i nie profilujemy Cię.',
+  pvChangeT: 'Zmiany polityki',
+  pvChange: 'Jeśli sposób przetwarzania danych się zmieni, zaktualizujemy tę stronę i datę na górze.',
 };
 
 /** Ukrainian, same keys. */
@@ -235,6 +282,53 @@ const UK = {
   oSend: 'Надіслати запит',
   oEtsy: 'Зручніше замовити через Etsy?',
   oEtsyLink: 'Надішліть там запит на індивідуальне замовлення',
+  skipPrivacy: 'Перейти до тексту',
+  privacyNote: 'Ваші дані ми використаємо лише для відповіді на запит.',
+  privacyLink: 'Політика конфіденційності',
+  pvLabel: 'Конфіденційність',
+  pvTitle: 'Політика конфіденційності',
+  pvIntro: 'Як Elarinata Home обробляє персональні дані, які ви передаєте через цей сайт, відповідно до Загального регламенту ЄС про захист даних (GDPR). Стосується головної сторінки, конструктора монограми, крамниці та оформлення замовлення.',
+  pvUpdated: 'Оновлено: 29 грудня 2026 року',
+  pvWhoT: 'Хто відповідає за ваші дані',
+  pvWho: 'Контролером ваших персональних даних є Олена Кулєшова (Olena Kulieshova), яка веде підприємницьку діяльність під назвою Olena Kulieshova ELARINATA, ul. Ogrodnicza 19A, 84-252 Orle, Польща, NIP 588-254-04-38, REGON 543452010.',
+  pvContact: 'З усіх питань щодо ваших даних пишіть нам на цю адресу або скористайтеся контактами внизу сторінки.',
+  pvWhatT: 'Які дані ми збираємо, навіщо і на якій підставі',
+  pvAskT: 'Коли ви просите розрахувати ціну',
+  pvAsk: 'Ми отримуємо ваше ім’я, адресу електронної пошти, що ви хочете замовити (виріб, кількість і дату), монограму з конструктора і все, що ви допишете. Ми використовуємо їх, щоб відповісти, розрахувати ціну, а якщо ви замовите, виготовити й доставити ваш текстиль.',
+  pvAskBasis: 'Правова підстава: дії на ваш запит до укладення договору та виконання договору (ст. 6(1)(b) GDPR). Для запитань, які не ведуть до замовлення: наш законний інтерес відповісти вам (ст. 6(1)(f) GDPR).',
+  pvAskHow: 'Форма запиту нічого не надсилає на сервер. Вона відкриває ваш поштовий застосунок із заповненим запитом, і ми отримуємо його як звичайний лист, коли ви натиснете «Надіслати».',
+  pvShopT: 'Коли ви купуєте в крамниці',
+  pvShop: 'Кошик зберігається у вашому браузері, доки ви не натиснете «Оформити замовлення». Тоді його вміст, разом з обраними ініціалами, іменами й кольорами ниток, передається Shopify, який обслуговує наше оформлення замовлень. Там ви вказуєте ім’я, адресу доставки, адресу пошти, за бажанням номер телефону, і платіжні дані. Ми отримуємо замовлення з цими даними, крім даних картки чи платіжного рахунку, які бачить лише платіжний провайдер. Ми використовуємо їх, щоб виготовити, надіслати й виставити рахунок за замовлення та відповідати на запитання про нього.',
+  pvShopBasis: 'Правова підстава: договір купівлі-продажу (ст. 6(1)(b) GDPR) і наші обов’язки за польським податковим і бухгалтерським законодавством (ст. 6(1)(c) GDPR).',
+  pvShopCookies: 'Сторінки оформлення замовлення веде Shopify; вони зберігають файли cookie, потрібні для безпечного замовлення й оплати. Shopify описує їх у власній політиці конфіденційності та файлів cookie.',
+  pvClaimT: 'Якщо виникне спір',
+  pvClaim: 'Ми можемо використати листування та дані замовлення, щоб встановити, пред’явити або захистити правові вимоги. Правова підстава: наш законний інтерес (ст. 6(1)(f) GDPR).',
+  pvVisitT: 'Коли ви відвідуєте сайт',
+  pvVisit: 'Сервери нашого хостинг-провайдера обробляють вашу IP-адресу, тип браузера і час кожного запиту, щоб показати сторінку і захистити її від зловживань. Правова підстава: наш законний інтерес у справному і безпечному сайті (ст. 6(1)(f) GDPR).',
+  pvCookiesT: 'Файли cookie і пам’ять браузера',
+  pvCookies: 'Сам сайт не використовує файлів cookie, аналітики, рекламних чи стежувальних інструментів. Він зберігає в локальній пам’яті браузера дві речі: обрану мову і вміст кошика, щоб вони чекали на вас наступного разу. Вони залишаються на вашому пристрої, доки ви не оформите замовлення або не видалите їх у налаштуваннях браузера. Шрифти й фото завантажуються з цього сайту, тож відкриття сторінки нічого не надсилає Google чи іншим сервісам.',
+  pvWhomT: 'Хто отримує ваші дані',
+  pvWhom1: 'Shopify International Limited (Ірландія), який веде нашу крамницю й оформлення замовлень і обробляє для нас дані замовлень.',
+  pvWhom2: 'Платіжний провайдер, якого ви оберете під час оформлення, — він обробляє оплату за власною політикою конфіденційності.',
+  pvWhom3: 'Компанія, що розміщує цей сайт, і наш поштовий провайдер, який зберігає листи, що ви нам надсилаєте.',
+  pvWhom4: 'Коли це потрібно для замовлення: наш бухгалтер і кур’єрська служба чи поштовий оператор, що його доставляє.',
+  pvWhom5: 'Державні органи, коли цього вимагає закон.',
+  pvTransfer: 'Деякі з цих провайдерів, зокрема Shopify, можуть обробляти дані за межами Європейської економічної зони, наприклад у Канаді чи США. Ми користуємося лише провайдерами, у яких таку передачу захищає рішення Європейської комісії про адекватний рівень захисту (Канада або Рамкова програма захисту даних ЄС–США для сертифікованих компаній) чи стандартні договірні положення Комісії. Ми ніколи не продаємо ваших даних.',
+  pvLinks: 'Сайт містить посилання на Etsy, Instagram, Pinterest і YouTube. Коли ви переходите за посиланням, ваші дані обробляє відповідний сервіс за власною політикою конфіденційності. Якщо ви купуєте через Etsy, ваші дані як контролер обробляє також Etsy, а дані, потрібні для замовлення, ми отримуємо як продавець.',
+  pvKeepT: 'Як довго ми зберігаємо дані',
+  pvKeep1: 'Повідомлення і запити, які не ведуть до замовлення: до 12 місяців після нашого останнього контакту.',
+  pvKeep2: 'Замовлення і рахунки-фактури: 5 років від кінця року, в якому сплив строк сплати податку, як вимагає польське податкове законодавство.',
+  pvKeep3: 'Дані, потрібні для правових вимог: до спливу строку їх давності.',
+  pvKeep4: 'Записи сервера про відвідування: протягом короткого строку, встановленого хостинг-провайдером.',
+  pvRightsT: 'Ваші права',
+  pvRights: 'Ви можете попросити копію своїх даних, їх виправлення, видалення, обмеження обробки або передачу у форматі, який можна взяти з собою. Ви можете будь-коли заперечити проти обробки на підставі нашого законного інтересу. Напишіть нам, і ми відповімо протягом місяця.',
+  pvComplain: 'Ви також маєте право подати скаргу до наглядового органу: Голови Управління захисту персональних даних (Prezes Urzędu Ochrony Danych Osobowych), ul. Stawki 2, 00-193 Warszawa, uodo.gov.pl.',
+  pvMustT: 'Чи обов’язково надавати дані?',
+  pvMust: 'Ні, але без імені та адреси пошти ми не зможемо відповісти, а без адреси доставки не надішлемо замовлення. Для замовлення дані для рахунку-фактури вимагає закон.',
+  pvAutoT: 'Автоматизовані рішення',
+  pvAuto: 'Ми не ухвалюємо щодо вас рішень лише автоматизованим способом і не здійснюємо профілювання.',
+  pvChangeT: 'Зміни політики',
+  pvChange: 'Якщо спосіб обробки даних зміниться, ми оновимо цю сторінку і дату вгорі.',
 };
 
 /** Element text by language. English lives in index.html itself. */
@@ -261,6 +355,21 @@ export const SHOP_PAGE = {
   uk: {
     title: 'Крамниця · Elarinata Home',
     description: 'Вишиті лляні серветки, підкладки й доріжки на стіл від Elarinata Home. Оберіть розмір, льон і свій ініціал та замовте онлайн.',
+  },
+};
+/** The privacy notice's title and description. */
+export const PRIVACY_PAGE = {
+  en: {
+    title: 'Privacy notice · Elarinata Home',
+    description: 'How Elarinata Home handles the personal data you share through this website and its shop, under the GDPR.',
+  },
+  pl: {
+    title: 'Polityka prywatności · Elarinata Home',
+    description: 'Jak Elarinata Home przetwarza dane osobowe przekazywane przez tę stronę i sklep, zgodnie z RODO.',
+  },
+  uk: {
+    title: 'Політика конфіденційності · Elarinata Home',
+    description: 'Як Elarinata Home обробляє персональні дані, які ви передаєте через цей сайт і крамницю, відповідно до GDPR.',
   },
 };
 export const PAGE = {
@@ -323,6 +432,7 @@ const SCRIPT = {
     cartBrowse: 'See the shop',
     cartSubtotal: 'Subtotal',
     cartNote: 'Shipping and any taxes are added at checkout.',
+    cartPrivacy: 'Privacy notice',
     cartCheckout: 'Check out',
     cartOpening: 'Opening the checkout…',
     cartFailed: 'The checkout did not open. Please try again in a moment.',
@@ -388,6 +498,7 @@ const SCRIPT = {
     cartBrowse: 'Zobacz sklep',
     cartSubtotal: 'Razem',
     cartNote: 'Wysyłka i ewentualne podatki są doliczane przy kasie.',
+    cartPrivacy: 'Polityka prywatności',
     cartCheckout: 'Przejdź do kasy',
     cartOpening: 'Otwieramy kasę…',
     cartFailed: 'Nie udało się otworzyć kasy. Spróbuj ponownie za chwilę.',
@@ -453,6 +564,7 @@ const SCRIPT = {
     cartBrowse: 'До крамниці',
     cartSubtotal: 'Разом',
     cartNote: 'Доставку й можливі податки буде додано під час оформлення.',
+    cartPrivacy: 'Політика конфіденційності',
     cartCheckout: 'Оформити замовлення',
     cartOpening: 'Відкриваємо оформлення…',
     cartFailed: 'Не вдалося відкрити оформлення. Спробуйте ще раз за мить.',
@@ -1182,7 +1294,7 @@ export function applyLanguage() {
     });
   }
   if (lang === 'en') return;
-  const page = (document.body.dataset.page === 'shop' ? SHOP_PAGE : PAGE)[lang];
+  const page = (HEADS[document.body.dataset.page] ?? PAGE)[lang];
   document.documentElement.lang = lang;
   document.title = page.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
@@ -1193,6 +1305,9 @@ export function applyLanguage() {
   for (const el of document.querySelectorAll('[data-i18n-aria]')) el.setAttribute('aria-label', t(el.dataset.i18nAria));
 }
 
+/** Each page's head texts, by the body's data-page. */
+const HEADS = { shop: SHOP_PAGE, privacy: PRIVACY_PAGE };
+
 const escapeHtml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** At build time: the built index.html in another language, as a string. */
@@ -1202,7 +1317,7 @@ export function translateHtml(html, code) {
     const marked = new RegExp(`(<[^<>]*\\bdata-i18n="${key}"[^<>]*>)[^<]*(<)`, 'g');
     out = out.replace(marked, (_, open, close) => open + escapeHtml(text) + close);
   }
-  const pages = html.includes('data-page="shop"') ? SHOP_PAGE : PAGE;
+  const pages = HEADS[html.match(/<body[^>]*data-page="(\w+)"/)?.[1]] ?? PAGE;
   const page = pages[code];
   const en = pages.en;
   return out

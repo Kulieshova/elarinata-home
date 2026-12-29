@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy notice · Elarinata Home</title>
+    <meta name="description" content="How Elarinata Home handles the personal data you share through this website and its shop, under the GDPR." />
+    <meta name="theme-color" content="#f1ece2" />
+    <link rel="alternate" hreflang="en" href="/privacy/" vite-ignore />
+    <link rel="alternate" hreflang="pl" href="/pl/privacy/" vite-ignore />
+    <link rel="alternate" hreflang="uk" href="/uk/privacy/" vite-ignore />
+    <link rel="alternate" hreflang="x-default" href="/privacy/" vite-ignore />
+    <script>
+      document.documentElement.classList.add('js');
+      // First visit with a Polish or Ukrainian browser goes to that page. A language picked by hand is remembered and wins.
+      try {
+        var code = localStorage.getItem('lang') || (navigator.language || '').slice(0, 2).toLowerCase();
+        if ((code === 'pl' || code === 'uk') && (location.pathname === '/' || location.pathname === '/shop/' || location.pathname === '/privacy/') && !/[?&]lang=/.test(location.search)) {
+          location.replace('/' + code + location.pathname + location.search + location.hash);
+        }
+      } catch (e) {}
+    </script>
+  </head>
+    <body data-page="privacy">
+    <a class="skip" href="#privacy" data-i18n="skipPrivacy">Skip to the notice</a>
+
+    <header class="site is-solid">
+      <nav class="site-nav" aria-label="Sections">
+        <a href="/shop/" data-path="/shop/" data-i18n="navShop">Shop</a>
+        <a href="/#designs" data-path="/#designs" data-i18n="navDesigns">Designs</a>
+        <a href="/#monogram" data-path="/#monogram" data-i18n="navMonogram">Monogram</a>
+        <a href="/#reviews" data-path="/#reviews" data-i18n="navReviews">Reviews</a>
+      </nav>
+      <a class="wordmark" href="/" data-path="/" aria-label="Home"><span data-shop="first">Elarinata</span><small data-shop="second">Home</small></a>
+      <div class="site-right">
+        <div class="langs" role="group" aria-label="Language">
+          <a href="/privacy/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
+          <a href="/pl/privacy/" hreflang="pl" lang="pl" aria-label="Polski">PL</a>
+          <a href="/uk/privacy/" hreflang="uk" lang="uk" aria-label="Українська">UA</a>
+        </div>
+        <a class="link-cta" href="/#monogram" data-path="/#monogram" data-i18n="cta">Design your monogram</a>
+        <button type="button" class="cart-button" id="cart-button" aria-haspopup="dialog"><svg class="bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7h11l-.9 10.5H5.4z M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.1" /></svg><span class="cart-label" data-i18n="navCart">Cart</span> <output>0</output></button>
+      </div>
+    </header>
+
+    <main>
+      <article class="sheet legal" id="privacy">
+        <p class="eyebrow" data-i18n="pvLabel">Privacy</p>
+        <h1 class="shop-title" data-i18n="pvTitle">Privacy notice</h1>
+        <p class="section-lede" data-i18n="pvIntro">How Elarinata Home handles the personal data you share through this website, under the EU General Data Protection Regulation (GDPR). It covers the home page, the monogram designer, the shop and its checkout.</p>
+        <p class="legal-date" data-i18n="pvUpdated">Last updated: 29 December 2026</p>
+
+        <h2 data-i18n="pvWhoT">Who is responsible for your data</h2>
+        <p data-i18n="pvWho">The controller of your personal data is Olena Kulieshova, who runs the business Olena Kulieshova ELARINATA, ul. Ogrodnicza 19A, 84-252 Orle, Poland, NIP 588-254-04-38, REGON 543452010.</p>
+        <p data-i18n="pvContact">For anything about your data, write to us at that address or through the contact details at the bottom of this page.</p>
+
+        <h2 data-i18n="pvWhatT">What we collect, why, and on what legal basis</h2>
+        <h3 data-i18n="pvAskT">When you ask for a quote</h3>
+        <p data-i18n="pvAsk">We receive your name, your email address, what you would like made (the piece, how many and by when), the monogram you designed and anything you add. We use them to reply, to prepare a price and, if you order, to make and deliver your linen.</p>
+        <p data-i18n="pvAskBasis">Legal basis: steps you ask for before a contract, and the contract itself (Art. 6(1)(b) GDPR). For questions that do not lead to an order, our legitimate interest in answering you (Art. 6(1)(f) GDPR).</p>
+        <p data-i18n="pvAskHow">The quote form does not send anything to a server. It opens your own email app with your request written in, and we receive it as an ordinary email when you press send.</p>
+        <h3 data-i18n="pvShopT">When you buy in the shop</h3>
+        <p data-i18n="pvShop">Your cart stays in your browser until you press Check out. Its contents, including the initials, names and thread colours you chose, then go to Shopify, which runs our checkout. There you give your name, delivery address, email address, a phone number if you wish, and your payment details. We receive the order with those details, apart from your card or payment account details, which only the payment provider sees. We use them to make, send and invoice your order and to answer questions about it.</p>
+        <p data-i18n="pvShopBasis">Legal basis: the contract of sale (Art. 6(1)(b) GDPR) and our tax and accounting obligations under Polish law (Art. 6(1)(c) GDPR).</p>
+        <p data-i18n="pvShopCookies">The checkout pages are run by Shopify and set the cookies they need to keep your order and payment secure. Shopify describes them in its own privacy and cookie notice.</p>
+        <h3 data-i18n="pvClaimT">If there is a dispute</h3>
+        <p data-i18n="pvClaim">We may use the correspondence and order details to establish, pursue or defend legal claims. Legal basis: our legitimate interest (Art. 6(1)(f) GDPR).</p>
+        <h3 data-i18n="pvVisitT">When you visit the site</h3>
+        <p data-i18n="pvVisit">The servers of our hosting provider process your IP address, browser type and the time of each request, so they can deliver the page and protect it from abuse. Legal basis: our legitimate interest in a working and secure website (Art. 6(1)(f) GDPR).</p>
+
+        <h2 data-i18n="pvCookiesT">Cookies and storage in your browser</h2>
+        <p data-i18n="pvCookies">This site itself uses no cookies, no analytics and no advertising or tracking tools. It keeps two things in your browser's local storage: the language you picked, and what is in your cart, so both are still there when you come back. They stay on your device until you check out or clear them in your browser's settings. Fonts and photos are served from this site, so opening a page sends nothing to Google or other services.</p>
+
+        <h2 data-i18n="pvWhomT">Who receives your data</h2>
+        <ul>
+          <li data-i18n="pvWhom1">Shopify International Limited (Ireland), which runs our shop and checkout and processes order details for us.</li>
+          <li data-i18n="pvWhom2">The payment provider you choose at checkout, which handles your payment under its own privacy notice.</li>
+          <li data-i18n="pvWhom3">The company that hosts this website, and our email provider, which stores the emails you send us.</li>
+          <li data-i18n="pvWhom4">When needed for an order: our accountant, and the courier or postal operator that delivers it.</li>
+          <li data-i18n="pvWhom5">Public authorities, when the law requires it.</li>
+        </ul>
+        <p data-i18n="pvTransfer">Some of these providers, Shopify among them, may process data outside the European Economic Area, for example in Canada or the United States. We use only providers whose transfers are protected by a European Commission adequacy decision (Canada, or the EU–US Data Privacy Framework for certified companies) or by the Commission's standard contractual clauses. We never sell your data.</p>
+        <p data-i18n="pvLinks">This site links to Etsy, Instagram, Pinterest and YouTube. Once you follow a link, that service handles your data under its own privacy policy. If you buy through Etsy, Etsy also processes your data as a controller, and the details needed for your order reach us as the seller.</p>
+
+        <h2 data-i18n="pvKeepT">How long we keep it</h2>
+        <ul>
+          <li data-i18n="pvKeep1">Messages and quote requests that do not lead to an order: up to 12 months after our last contact.</li>
+          <li data-i18n="pvKeep2">Orders and invoices: 5 years from the end of the year in which the tax for them was due, as Polish tax law requires.</li>
+          <li data-i18n="pvKeep3">Anything needed for a legal claim: until the claim is time-barred.</li>
+          <li data-i18n="pvKeep4">Server records of visits: for the short period set by the hosting provider.</li>
+        </ul>
+
+        <h2 data-i18n="pvRightsT">Your rights</h2>
+        <p data-i18n="pvRights">You can ask us for a copy of your data, to correct it, to delete it, to limit how we use it, or to receive it in a format you can take elsewhere. You can object at any time to processing based on our legitimate interest. Write to us and we will answer within one month.</p>
+        <p data-i18n="pvComplain">You also have the right to complain to the supervisory authority: the President of the Personal Data Protection Office (Prezes Urzędu Ochrony Danych Osobowych), ul. Stawki 2, 00-193 Warszawa, uodo.gov.pl.</p>
+
+        <h2 data-i18n="pvMustT">Do you have to give us your data?</h2>
+        <p data-i18n="pvMust">No, but without your name and email address we cannot reply, and without a delivery address we cannot send an order. For an order, the details needed for an invoice are required by law.</p>
+
+        <h2 data-i18n="pvAutoT">Automated decisions</h2>
+        <p data-i18n="pvAuto">We make no decisions about you by automated means alone, and we do not profile you.</p>
+
+        <h2 data-i18n="pvChangeT">Changes to this notice</h2>
+        <p data-i18n="pvChange">If the way we handle data changes, we will update this page and the date at the top.</p>
+      </article>
+    </main>
+
+    <footer class="site-foot sheet">
+      <a class="wordmark big" href="/" data-path="/"><span data-shop="first">Elarinata</span><small data-shop="second">Home</small></a>
+      <ul id="foot-contact"></ul>
+      <p class="fine">© <span id="year">2026</span> <span data-shop="name">Elarinata Home</span> · <a href="/privacy/" data-path="/privacy/" data-i18n="privacyLink">Privacy notice</a></p>
+    </footer>
+
+    <script type="module" src="/src/shop.js"></script>
+  </body>
+</html>
